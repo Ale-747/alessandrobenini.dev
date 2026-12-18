@@ -5,19 +5,19 @@
 <script>
   (function(){
     try{
-      var t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
-    }catch(e){}
+    }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alessandro Benini — Sviluppatore Full-Stack Laravel / Vue</title>
-<meta name="description" content="Sviluppatore full-stack Laravel + Vue con sede a Bergamo. Costruisco applicazioni e gestionali su misura e mi inserisco come capacità extra in team già avviati.">
+<title>Alessandro Benini — Sviluppo, automazioni AI e sicurezza web</title>
+<meta name="description" content="Sviluppatore indipendente a Bergamo. Automazioni e AI applicata, software su misura in Laravel e Vue, verifiche di sicurezza delle applicazioni web.">
 <link rel="canonical" href="https://alessandrobenini.dev/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Alessandro Benini">
-<meta name="keywords" content="sviluppatore Laravel, sviluppatore Vue, full-stack Bergamo, gestionali su misura, freelance Lombardia">
-<meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+<meta name="keywords" content="automazioni AI, sviluppatore Laravel, gestionali su misura, sicurezza applicazioni web, vulnerability assessment, sviluppatore Bergamo, freelance Lombardia">
+<meta name="theme-color" content="#0B0E11" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F0F1EC" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
@@ -31,49 +31,55 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://alessandrobenini.dev/">
-<meta property="og:title" content="Alessandro Benini — Sviluppatore Full-Stack Laravel / Vue">
+<meta property="og:title" content="Alessandro Benini — Sviluppo, automazioni AI e sicurezza web">
 <meta property="og:image" content="https://alessandrobenini.dev/favicon-512x512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Logo alessandrobenini.dev">
-<meta property="og:description" content="Sviluppatore full-stack Laravel + Vue con sede a Bergamo. Costruisco applicazioni e gestionali su misura e mi inserisco come capacità extra in team già avviati.">
+<meta property="og:description" content="Costruisco software e automazioni che lavorano da soli, e li verifico come li attaccherebbe qualcuno. Bergamo, Lombardia e remoto.">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Alessandro Benini — Sviluppatore Full-Stack Laravel / Vue">
+<meta name="twitter:title" content="Alessandro Benini — Sviluppo, automazioni AI e sicurezza web">
 <meta name="twitter:image" content="https://alessandrobenini.dev/favicon-512x512.png">
-<meta name="twitter:description" content="Sviluppatore full-stack Laravel + Vue con sede a Bergamo. Costruisco applicazioni e gestionali su misura e mi inserisco come capacità extra in team già avviati.">
+<meta name="twitter:description" content="Costruisco software e automazioni che lavorano da soli, e li verifico come li attaccherebbe qualcuno.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: light;
     --paper:#F0F1EC;
-    --paper-dim:#E7E8E1;
-    --ink:#171B1A;
-    --muted:#666F67;
-    --line:#CCD0C6;
+    --paper-dim:#E6E7E0;
+    --card:rgba(255,255,255,0.62);
+    --ink:#14181A;
+    --muted:#5E675F;
+    --line:#CACEC3;
     --signal:#2F6B4F;
-    --signal-dim:#E3ECE6;
-    --amber:#B5762A;
+    --signal-dim:#DDE8E1;
+    --amber:#A8661C;
+    --amber-dim:#F1E4D2;
+    --glow:rgba(47,107,79,0.0);
     --font-display:'Space Grotesk', sans-serif;
     --font-body:'IBM Plex Sans', sans-serif;
     --font-mono:'IBM Plex Mono', monospace;
-    --max:1080px;
+    --max:1120px;
   }
-
   :root[data-theme="dark"]{
     color-scheme: dark;
-    --paper:#14171A;
-    --paper-dim:#1B1F22;
+    --paper:#0B0E11;
+    --paper-dim:#12161A;
+    --card:rgba(18,22,26,0.72);
     --ink:#ECEEE9;
-    --muted:#8B948B;
-    --line:#2B302C;
-    --signal:#57A67D;
-    --signal-dim:#1C2E24;
-    --amber:#D08A3E;
+    --muted:#8D968E;
+    --line:#242A2D;
+    --signal:#5FBF8C;
+    --signal-dim:#13271C;
+    --amber:#E3A04F;
+    --amber-dim:#2A1E10;
+    --glow:rgba(95,191,140,0.10);
   }
 
   *{box-sizing:border-box;}
@@ -83,30 +89,35 @@
   body{
     margin:0;
     background:var(--paper);
-    background-image:radial-gradient(var(--line) 0.6px, transparent 0.6px);
-    background-size:28px 28px;
     color:var(--ink);
     font-family:var(--font-body);
     font-size:16px;
-    line-height:1.55;
+    line-height:1.6;
     -webkit-font-smoothing:antialiased;
     transition:background-color 0.3s ease, color 0.3s ease;
+    overflow-x:hidden;
   }
-  @media (prefers-reduced-motion: reduce){ body{ transition:none; } }
-
   a{ color:inherit; }
   ::selection{ background:var(--signal); color:var(--paper); }
+  :focus-visible{ outline:2px solid var(--signal); outline-offset:3px; }
 
-  :focus-visible{
-    outline:2px solid var(--signal);
-    outline-offset:3px;
+  /* ---------- scena 3D ---------- */
+  #scene{
+    position:fixed; inset:0; width:100vw; height:100vh;
+    z-index:0; pointer-events:none;
+    opacity:0; transition:opacity 1.2s ease;
   }
+  #scene.ready{ opacity:1; }
+  .grain{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:radial-gradient(var(--line) 0.6px, transparent 0.6px);
+    background-size:28px 28px;
+    opacity:0.55;
+    mask-image:linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+  }
+  .page{ position:relative; z-index:1; }
 
-  .wrap{
-    max-width:var(--max);
-    margin:0 auto;
-    padding:0 clamp(1.25rem, 4vw, 2.5rem);
-  }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 clamp(1.25rem, 4vw, 2.5rem); }
 
   .eyebrow{
     font-family:var(--font-mono);
@@ -116,347 +127,266 @@
     color:var(--signal);
   }
 
-  /* ---------- status bar ---------- */
+  /* ---------- barra ---------- */
   .statusbar{
-    position:sticky;
-    top:0;
-    z-index:20;
-    background:color-mix(in srgb, var(--paper) 92%, transparent);
-    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--paper) 78%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
-    transition:background-color 0.3s ease, border-color 0.3s ease;
   }
   .statusbar .wrap{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    min-height:56px;
-    gap:1rem;
-    flex-wrap:wrap;
-    padding-top:0.4rem;
-    padding-bottom:0.4rem;
+    display:flex; align-items:center; justify-content:space-between;
+    min-height:58px; gap:1rem; flex-wrap:wrap; padding-top:0.4rem; padding-bottom:0.4rem;
   }
-  .status-path{
-    font-family:var(--font-mono);
-    font-size:0.85rem;
-    color:var(--muted);
-  }
+  .status-path{ font-family:var(--font-mono); font-size:0.85rem; color:var(--muted); text-decoration:none; }
   .status-path strong{ color:var(--ink); font-weight:500; }
-
-  nav.status-nav{ display:flex; gap:1.5rem; }
+  .status-path .cursor{ display:inline-block; width:0.55em; height:1em; background:var(--signal); vertical-align:-0.15em; margin-left:2px; animation:blink 1.1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  nav.status-nav{ display:flex; gap:1.4rem; }
   nav.status-nav a{
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    text-decoration:none;
-    color:var(--muted);
-    border-bottom:1px solid transparent;
-    padding-bottom:2px;
-    transition:color 0.15s ease, border-color 0.15s ease;
+    font-family:var(--font-mono); font-size:0.8rem; text-decoration:none; color:var(--muted);
+    border-bottom:1px solid transparent; padding-bottom:2px; transition:color .15s, border-color .15s;
   }
-  nav.status-nav a:hover{ color:var(--ink); border-color:var(--ink); }
-  @media (max-width:760px){ nav.status-nav{ display:none; } }
-
-  .controls{ display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; }
-
-  .lang-switch{
-    display:flex; align-items:center; gap:0.4rem;
-    font-family:var(--font-mono); font-size:0.78rem;
-  }
-  .lang-switch button{
-    background:none; border:none; padding:0; margin:0; cursor:pointer;
-    color:var(--muted); font-family:inherit; font-size:inherit;
-  }
-  .lang-switch button[aria-pressed="true"]{
-    color:var(--ink); text-decoration:underline; text-underline-offset:3px;
-  }
+  nav.status-nav a:hover, nav.status-nav a.active{ color:var(--ink); border-color:var(--signal); }
+  @media (max-width:860px){ nav.status-nav{ display:none; } }
+  .controls{ display:flex; align-items:center; gap:1rem; }
+  .lang-switch{ display:flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.78rem; }
+  .lang-switch button{ background:none; border:none; padding:0; cursor:pointer; color:var(--muted); font:inherit; }
+  .lang-switch button[aria-pressed="true"]{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
   .lang-switch .sep{ color:var(--line); }
-
   .theme-toggle{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    color:var(--muted);
-    background:none;
-    border:1px solid var(--line);
-    padding:0.35rem 0.6rem;
-    border-radius:2px;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:0.5rem;
-    transition:border-color 0.15s ease, color 0.15s ease;
+    font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.03em; text-transform:uppercase;
+    color:var(--muted); background:none; border:1px solid var(--line); padding:0.35rem 0.6rem;
+    border-radius:2px; cursor:pointer; display:flex; align-items:center; gap:0.5rem; transition:border-color .15s, color .15s;
   }
   .theme-toggle:hover{ border-color:var(--ink); color:var(--ink); }
-  .theme-toggle .swatch{
-    width:8px; height:8px; border-radius:50%;
-    background:var(--ink);
-    flex:none;
-  }
-
-  .status-live{
-    display:flex;
-    align-items:center;
-    gap:0.5rem;
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    letter-spacing:0.03em;
-    color:var(--signal);
-    white-space:nowrap;
-  }
-  .status-dot{
-    width:7px; height:7px; border-radius:50%;
-    background:var(--signal);
-    position:relative;
-    flex:none;
-  }
-  .status-dot::after{
-    content:'';
-    position:absolute; inset:-5px;
-    border-radius:50%;
-    border:1px solid var(--signal);
-    animation:pulse 2.2s ease-out infinite;
-  }
-  @keyframes pulse{
-    0%{ transform:scale(0.5); opacity:0.9; }
-    100%{ transform:scale(2.1); opacity:0; }
-  }
-  @media (prefers-reduced-motion: reduce){ .status-dot::after{ animation:none; } }
-  @media (max-width:480px){ .status-live .status-label{ display:none; } }
+  .theme-toggle .swatch{ width:8px; height:8px; border-radius:50%; background:var(--ink); }
 
   /* ---------- hero ---------- */
-  .hero{ padding:clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
+  .hero{
+    min-height:calc(100vh - 58px);
+    display:flex; align-items:center;
+    padding:clamp(3rem, 8vw, 5rem) 0;
+  }
+  .hero-inner{ max-width:640px; }
   .hero h1{
     font-family:var(--font-display);
     font-weight:600;
-    font-size:clamp(2.2rem, 5.4vw, 3.9rem);
-    line-height:1.08;
-    letter-spacing:-0.01em;
-    margin:0.9rem 0 1.4rem;
-    max-width:16ch;
+    font-size:clamp(2.4rem, 5.8vw, 4.4rem);
+    line-height:1.04;
+    letter-spacing:-0.02em;
+    margin:1rem 0 1.5rem;
   }
+  .hero h1 .hl{ color:var(--signal); }
+  .hero h1 .hl2{ color:var(--amber); }
   .hero p.lead{
-    font-size:clamp(1.05rem, 1.6vw, 1.2rem);
+    font-size:clamp(1.05rem, 1.6vw, 1.22rem);
     color:var(--muted);
-    max-width:52ch;
-    margin:0 0 2.4rem;
+    max-width:54ch;
+    margin:0 0 2.2rem;
   }
-  .hero-cta{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:clamp(2.5rem, 6vw, 4rem); }
+  .hero-cta{ display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2.6rem; }
   .btn{
-    font-family:var(--font-mono);
-    font-size:0.85rem;
-    text-decoration:none;
-    padding:0.75rem 1.25rem;
-    border-radius:2px;
-    display:inline-block;
-    transition:transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    font-family:var(--font-mono); font-size:0.85rem; text-decoration:none;
+    padding:0.8rem 1.3rem; border-radius:2px; display:inline-flex; align-items:center; gap:0.6rem;
+    transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease, box-shadow .2s ease;
   }
   .btn-primary{ background:var(--ink); color:var(--paper); }
-  .btn-primary:hover{ background:var(--signal); color:var(--paper); transform:translateY(-1px); }
-  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
-  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-1px); }
+  .btn-primary:hover{ background:var(--signal); color:var(--paper); transform:translateY(-2px); box-shadow:0 10px 30px -10px var(--signal); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); background:color-mix(in srgb, var(--paper) 60%, transparent); }
+  .btn-ghost:hover{ border-color:var(--ink); transform:translateY(-2px); }
 
-  .stats{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    border-top:1px solid var(--line);
-    transition:border-color 0.3s ease;
+  .fronts-mini{ display:flex; flex-wrap:wrap; gap:0.6rem; }
+  .fronts-mini button{
+    font-family:var(--font-mono); font-size:0.76rem; color:var(--muted);
+    background:color-mix(in srgb, var(--paper) 70%, transparent);
+    border:1px solid var(--line); border-radius:2px; padding:0.45rem 0.7rem; cursor:pointer;
+    display:flex; align-items:center; gap:0.5rem; transition:color .15s, border-color .15s;
   }
-  .stat{
-    padding:1.3rem 1.2rem 1.3rem 0;
-    border-right:1px solid var(--line);
-    transition:border-color 0.3s ease;
-  }
-  .stat:last-child{ border-right:none; }
-  .stat .n{
-    font-family:var(--font-mono);
-    font-size:clamp(1.5rem, 3vw, 2.1rem);
-    color:var(--ink);
-    display:block;
-  }
-  .stat .l{
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    color:var(--muted);
-    display:block;
-    margin-top:0.35rem;
-  }
-  @media (max-width:720px){
-    .stats{ grid-template-columns:repeat(2, 1fr); }
-    .stat{ border-right:1px solid var(--line); padding-right:1rem; }
-    .stat:nth-child(2n){ border-right:none; }
-    .stat:nth-child(n+3){ border-top:1px solid var(--line); padding-top:1.1rem; }
-  }
+  .fronts-mini button .n{ color:var(--signal); }
+  .fronts-mini button[data-front="2"] .n{ color:var(--amber); }
+  .fronts-mini button:hover, .fronts-mini button.on{ color:var(--ink); border-color:var(--signal); }
+  .fronts-mini button[data-front="2"]:hover, .fronts-mini button[data-front="2"].on{ border-color:var(--amber); }
 
-  /* ---------- section shell ---------- */
-  section{ padding:clamp(3rem, 7vw, 5rem) 0; border-top:1px solid var(--line); transition:border-color 0.3s ease; }
-  .section-head{ margin-bottom:clamp(2rem, 5vw, 3rem); }
+  .scroll-hint{
+    position:absolute; left:50%; bottom:1.6rem; transform:translateX(-50%);
+    font-family:var(--font-mono); font-size:0.7rem; color:var(--muted); letter-spacing:0.1em; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  }
+  .scroll-hint::after{ content:''; width:1px; height:34px; background:linear-gradient(var(--muted), transparent); animation:drop 1.8s ease-in-out infinite; }
+  @keyframes drop{ 0%{ transform:scaleY(0); transform-origin:top; } 50%{ transform:scaleY(1); transform-origin:top; } 51%{ transform-origin:bottom; } 100%{ transform:scaleY(0); transform-origin:bottom; } }
+  .hero{ position:relative; }
+  @media (max-height:640px){ .scroll-hint{ display:none; } }
+
+  /* ---------- sezioni ---------- */
+  section{ padding:clamp(4rem, 9vw, 7rem) 0; position:relative; }
+  .section-head{ margin-bottom:clamp(2.2rem, 5vw, 3.4rem); max-width:720px; }
   .section-head h2{
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:clamp(1.6rem, 3vw, 2.2rem);
-    margin:0.6rem 0 0;
-    letter-spacing:-0.01em;
+    font-family:var(--font-display); font-weight:600;
+    font-size:clamp(1.8rem, 3.6vw, 2.8rem); line-height:1.1; letter-spacing:-0.015em;
+    margin:0.7rem 0 0;
   }
+  .section-head p{ color:var(--muted); margin:1rem 0 0; max-width:60ch; font-size:1.05rem; }
 
-  .reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in-view{ opacity:1; transform:none; }
+  .reveal.d1{ transition-delay:.08s; } .reveal.d2{ transition-delay:.16s; } .reveal.d3{ transition-delay:.24s; }
 
-  /* ---------- routes / servizi ---------- */
-  .routes{ border-top:1px solid var(--line); transition:border-color 0.3s ease; }
-  details.route{ border-bottom:1px solid var(--line); transition:border-color 0.3s ease; }
-  details.route summary{
-    list-style:none;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    gap:1rem;
-    padding:1.15rem 0;
-  }
-  details.route summary::-webkit-details-marker{ display:none; }
-  .method{
-    font-family:var(--font-mono);
-    font-size:0.75rem;
-    font-weight:500;
-    color:var(--signal);
-    background:var(--signal-dim);
-    padding:0.25rem 0.5rem;
-    border-radius:2px;
-    flex:none;
-    transition:background-color 0.3s ease, color 0.3s ease;
-  }
-  .path{
-    font-family:var(--font-mono);
-    font-size:clamp(0.95rem, 1.6vw, 1.05rem);
-    flex:1;
-  }
-  .chevron{
-    font-family:var(--font-mono);
-    color:var(--muted);
-    font-size:1.1rem;
-    transition:transform 0.2s ease;
-    flex:none;
-  }
-  details.route[open] .chevron{ transform:rotate(45deg); }
-  .route-body{
-    padding:0 0 1.4rem 0;
-    max-width:62ch;
-  }
-  .route-body p{ margin:0; color:var(--muted); }
-
-  /* ---------- changelog / progetti ---------- */
-  .changelog{ position:relative; }
-  .entry{
-    position:relative;
-    padding:0 0 clamp(2rem, 4vw, 2.6rem) 1.75rem;
-    border-left:1px solid var(--line);
-    transition:border-color 0.3s ease;
-  }
-  .entry:last-child{ padding-bottom:0; }
-  .entry::before{
-    content:'';
-    position:absolute;
-    left:-4.5px;
-    top:0.4rem;
-    width:8px; height:8px;
-    border-radius:50%;
-    background:var(--paper);
-    border:1.5px solid var(--signal);
-    transition:background-color 0.3s ease, border-color 0.3s ease;
-  }
-  .entry-meta{
-    display:flex;
-    align-items:baseline;
-    gap:0.75rem;
-    font-family:var(--font-mono);
-    font-size:0.78rem;
-    color:var(--muted);
-    margin-bottom:0.5rem;
-  }
-  .entry-meta .v{ color:var(--amber); font-weight:500; }
-  .entry h3{
-    font-family:var(--font-display);
-    font-size:clamp(1.15rem, 2vw, 1.4rem);
-    margin:0 0 0.6rem;
-    font-weight:600;
-  }
-  .entry p{ margin:0 0 0.9rem; max-width:62ch; color:var(--ink); }
-  .entry-tags{ display:flex; gap:0.5rem; flex-wrap:wrap; }
-  .entry-tags span{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    color:var(--muted);
+  .panel{
+    background:var(--card);
     border:1px solid var(--line);
-    padding:0.2rem 0.5rem;
-    border-radius:2px;
-    transition:border-color 0.3s ease;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-radius:4px;
   }
+
+  /* ---------- tre fronti ---------- */
+  .fronts{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; perspective:1200px; }
+  @media (max-width:960px){ .fronts{ grid-template-columns:1fr; } }
+  .front{
+    position:relative; padding:clamp(1.5rem, 3vw, 2rem);
+    transform-style:preserve-3d; transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    will-change:transform; overflow:hidden;
+  }
+  .front::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), var(--accent-dim), transparent 60%);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .front:hover::before, .front.on::before{ opacity:1; }
+  .front{ --accent:var(--signal); --accent-dim:color-mix(in srgb, var(--signal) 14%, transparent); }
+  .front.sec{ --accent:var(--amber); --accent-dim:color-mix(in srgb, var(--amber) 16%, transparent); }
+  .front:hover, .front.on{ border-color:color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow:0 30px 60px -35px var(--accent); }
+  .front > *{ position:relative; transform:translateZ(24px); }
+  .front-top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1.4rem; }
+  .front-n{ font-family:var(--font-mono); font-size:0.8rem; color:var(--accent); }
+  .front-tag{ font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); border:1px solid var(--line); padding:0.15rem 0.45rem; border-radius:2px; }
+  .front h3{ font-family:var(--font-display); font-size:clamp(1.35rem, 2.2vw, 1.6rem); line-height:1.15; margin:0 0 0.9rem; font-weight:600; }
+  .front p{ color:var(--muted); margin:0 0 1.3rem; }
+  .front ul{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .front li{ font-family:var(--font-mono); font-size:0.8rem; padding:0.62rem 0; border-bottom:1px solid var(--line); display:flex; gap:0.7rem; }
+  .front li::before{ content:'›'; color:var(--accent); }
+  .front-foot{ margin-top:1.3rem; font-family:var(--font-mono); font-size:0.74rem; color:var(--muted); line-height:1.5; }
+  .front-foot strong{ color:var(--accent); font-weight:500; }
+
+  .tagline{
+    margin-top:clamp(2rem, 4vw, 3rem);
+    font-family:var(--font-display); font-size:clamp(1.15rem, 2vw, 1.45rem); line-height:1.35;
+    max-width:44ch; color:var(--ink);
+  }
+  .tagline span{ color:var(--muted); }
+
+  /* ---------- per chi ---------- */
+  .who{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+  @media (max-width:860px){ .who{ grid-template-columns:1fr; } }
+  .who .panel{ padding:clamp(1.6rem, 3.5vw, 2.4rem); }
+  .who h3{ font-family:var(--font-display); font-size:1.45rem; margin:0.6rem 0 0.9rem; font-weight:600; }
+  .who p{ color:var(--muted); margin:0 0 1rem; }
+  .who .offer{
+    margin-top:1.4rem; padding:1rem 1.1rem; border-left:2px solid var(--signal);
+    background:color-mix(in srgb, var(--signal) 7%, transparent);
+    font-size:0.95rem;
+  }
+  .who .offer.sec{ border-color:var(--amber); background:color-mix(in srgb, var(--amber) 8%, transparent); }
+  .who .offer b{ font-family:var(--font-mono); font-weight:500; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:0.3rem; color:var(--signal); }
+  .who .offer.sec b{ color:var(--amber); }
+
+  /* ---------- progetti ---------- */
+  .feature{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:0; overflow:hidden; margin-bottom:1.2rem;
+  }
+  @media (max-width:900px){ .feature{ grid-template-columns:1fr; } }
+  .feature-body{ padding:clamp(1.6rem, 3.5vw, 2.6rem); }
+  .feature-meta{ display:flex; gap:0.8rem; align-items:center; font-family:var(--font-mono); font-size:0.76rem; color:var(--muted); margin-bottom:0.9rem; flex-wrap:wrap; }
+  .live-dot{ width:7px; height:7px; border-radius:50%; background:var(--signal); position:relative; display:inline-block; }
+  .live-dot::after{ content:''; position:absolute; inset:-5px; border-radius:50%; border:1px solid var(--signal); animation:pulse 2.2s ease-out infinite; }
+  @keyframes pulse{ 0%{ transform:scale(.5); opacity:.9; } 100%{ transform:scale(2.1); opacity:0; } }
+  .feature h3{ font-family:var(--font-display); font-size:clamp(1.6rem, 3vw, 2.2rem); margin:0 0 0.9rem; font-weight:600; letter-spacing:-0.01em; }
+  .feature h3 a{ text-decoration:none; border-bottom:1px solid var(--line); }
+  .feature h3 a:hover{ border-color:var(--signal); }
+  .feature p{ color:var(--muted); margin:0 0 1.2rem; max-width:60ch; }
+  .tags{ display:flex; gap:0.45rem; flex-wrap:wrap; }
+  .tags span{ font-family:var(--font-mono); font-size:0.72rem; color:var(--muted); border:1px solid var(--line); padding:0.2rem 0.5rem; border-radius:2px; }
+
+  .pipeline{
+    border-left:1px solid var(--line);
+    padding:clamp(1.4rem, 3vw, 2.2rem);
+    font-family:var(--font-mono); font-size:0.78rem;
+    display:flex; flex-direction:column; justify-content:center; gap:0;
+    background:color-mix(in srgb, var(--paper-dim) 55%, transparent);
+  }
+  @media (max-width:900px){ .pipeline{ border-left:none; border-top:1px solid var(--line); } }
+  .step{ display:grid; grid-template-columns:22px 1fr; gap:0.8rem; position:relative; padding:0.55rem 0; color:var(--muted); }
+  .step .k{ color:var(--ink); }
+  .step::before{
+    content:''; width:9px; height:9px; border-radius:50%; border:1.5px solid var(--signal); background:var(--paper);
+    margin-top:0.38rem; margin-left:6px; position:relative; z-index:1;
+  }
+  .step:not(:last-child)::after{ content:''; position:absolute; left:10px; top:1.3rem; bottom:-0.55rem; width:1px; background:var(--line); }
+  .step.check::before{ border-color:var(--amber); }
+  .step.lit::before{ background:var(--signal); box-shadow:0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent); }
+  .step.check.lit::before{ background:var(--amber); box-shadow:0 0 0 4px color-mix(in srgb, var(--amber) 25%, transparent); }
+  .step.lit .k{ color:var(--signal); }
+  .step.check.lit .k{ color:var(--amber); }
+
+  .projects{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; }
+  @media (max-width:960px){ .projects{ grid-template-columns:1fr; } }
+  .project{ padding:clamp(1.4rem, 3vw, 1.9rem); display:flex; flex-direction:column; }
+  .project .feature-meta{ margin-bottom:0.7rem; }
+  .project .v{ color:var(--amber); }
+  .project h4{ font-family:var(--font-display); font-size:1.2rem; margin:0 0 0.7rem; font-weight:600; line-height:1.25; }
+  .project p{ color:var(--muted); margin:0 0 1.1rem; font-size:0.95rem; flex:1; }
+
+  /* ---------- metodo ---------- */
+  .method{ display:grid; grid-template-columns:repeat(4, 1fr); border-top:1px solid var(--line); }
+  @media (max-width:860px){ .method{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .method{ grid-template-columns:1fr; } }
+  .mstep{ padding:1.6rem 1.4rem 1.6rem 0; border-right:1px solid var(--line); }
+  .mstep:last-child{ border-right:none; }
+  @media (max-width:860px){ .mstep{ border-right:none; border-bottom:1px solid var(--line); padding-right:1rem; } }
+  .mstep .n{ font-family:var(--font-mono); font-size:0.78rem; color:var(--signal); }
+  .mstep.sec .n{ color:var(--amber); }
+  .mstep h4{ font-family:var(--font-display); font-size:1.15rem; margin:0.7rem 0 0.5rem; font-weight:600; }
+  .mstep p{ margin:0; color:var(--muted); font-size:0.94rem; }
 
   /* ---------- stack ---------- */
-  .stackgrid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-    gap:2.2rem;
-  }
+  .stackgrid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:2rem; }
   .stackgroup .eyebrow{ margin-bottom:0.9rem; display:block; }
-  .stacktags{ display:flex; flex-wrap:wrap; gap:0.55rem; }
+  .stackgroup.sec .eyebrow{ color:var(--amber); }
+  .stacktags{ display:flex; flex-wrap:wrap; gap:0.5rem; }
   .stacktags span{
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-    padding:0.4rem 0.65rem;
-    border:1px solid var(--line);
-    border-radius:2px;
-    background:var(--paper-dim);
-    transition:background-color 0.3s ease, border-color 0.3s ease;
+    font-family:var(--font-mono); font-size:0.8rem; padding:0.38rem 0.62rem;
+    border:1px solid var(--line); border-radius:2px; background:var(--card);
   }
 
   /* ---------- chi sono ---------- */
-  .about{ display:grid; grid-template-columns:0.9fr 1.6fr; gap:clamp(2rem, 5vw, 4rem); }
-  .about-label{ font-family:var(--font-mono); font-size:0.8rem; color:var(--muted); line-height:1.6; }
-  .about-body p{ margin:0 0 1.1rem; max-width:60ch; }
-  .about-body p:last-child{ margin-bottom:0; }
+  .about{ display:grid; grid-template-columns:0.8fr 1.6fr; gap:clamp(2rem, 5vw, 4rem); }
   @media (max-width:760px){ .about{ grid-template-columns:1fr; } }
+  .about-side{ font-family:var(--font-mono); font-size:0.8rem; color:var(--muted); line-height:1.8; }
+  .about-side .k{ color:var(--ink); }
+  .about-body p{ margin:0 0 1.1rem; max-width:62ch; }
+  .about-body p:last-child{ margin-bottom:0; }
 
   /* ---------- contatti ---------- */
-  .contact-panel{
-    border:1px solid var(--line);
-    background:var(--paper-dim);
-    padding:clamp(1.6rem, 4vw, 2.4rem);
-    transition:background-color 0.3s ease, border-color 0.3s ease;
-  }
-  .contact-top{
-    display:flex;
-    align-items:center;
-    gap:1rem;
-    padding-bottom:1.4rem;
-    border-bottom:1px solid var(--line);
-    margin-bottom:1.4rem;
-    flex-wrap:wrap;
-    transition:border-color 0.3s ease;
-  }
-  .contact-fields{ display:grid; grid-template-columns:repeat(2, 1fr); gap:1.4rem 2rem; }
-  @media (max-width:600px){ .contact-fields{ grid-template-columns:1fr; } }
-  .field-k{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    color:var(--muted);
-    display:block;
-    margin-bottom:0.4rem;
-  }
-  .field-v{ font-size:1.02rem; }
+  .contact{ padding:clamp(1.8rem, 4vw, 3rem); }
+  .contact h2{ font-family:var(--font-display); font-weight:600; font-size:clamp(1.9rem, 4vw, 3rem); line-height:1.08; letter-spacing:-0.015em; margin:0.7rem 0 1rem; max-width:20ch; }
+  .contact > p{ color:var(--muted); max-width:58ch; margin:0 0 2rem; }
+  .contact-fields{ display:grid; grid-template-columns:minmax(0,1.7fr) repeat(3, minmax(0,1fr)); gap:1.4rem 2rem; border-top:1px solid var(--line); padding-top:1.6rem; }
+  @media (max-width:860px){ .contact-fields{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .contact-fields{ grid-template-columns:1fr; } }
+  .field-k{ font-family:var(--font-mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); display:block; margin-bottom:0.4rem; }
+  .field-v{ font-size:1rem; word-break:break-word; }
   .field-v a{ text-decoration:none; border-bottom:1px solid var(--line); }
-  .field-v a:hover{ border-color:var(--ink); }
-  .contact-note{ margin-top:1.6rem; color:var(--muted); font-size:0.95rem; max-width:56ch; }
+  .field-v a:hover{ border-color:var(--signal); }
 
-  footer{ border-top:1px solid var(--line); padding:2rem 0; transition:border-color 0.3s ease; }
-  footer .wrap{
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;
-    font-family:var(--font-mono); font-size:0.75rem; color:var(--muted);
+  footer{ border-top:1px solid var(--line); padding:2rem 0; position:relative; z-index:1; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .status-path .cursor, .live-dot::after, .scroll-hint::after{ animation:none; }
+    .front{ transition:none; }
   }
+  .noscript-hide{ }
 </style>
 
 <script type="application/ld+json">
@@ -469,51 +399,38 @@
       "name": "Alessandro Benini",
       "url": "https://alessandrobenini.dev/",
       "image": "https://alessandrobenini.dev/favicon-512x512.png",
-      "jobTitle": "Sviluppatore full-stack",
-      "description": "Sviluppatore full-stack Laravel + Vue con sede a Bergamo. Costruisco applicazioni e gestionali su misura e mi inserisco come capacit\u00e0 extra in team gi\u00e0 avviati.",
+      "jobTitle": "Sviluppatore software, automazioni AI e sicurezza web",
+      "description": "Sviluppatore indipendente a Bergamo: automazioni e AI applicata, software su misura in Laravel e Vue, verifiche di sicurezza delle applicazioni web.",
       "email": "mailto:beninialessandro8@gmail.com",
       "telephone": "+39 366 198 0902",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bergamo",
-        "addressRegion": "Lombardia",
-        "addressCountry": "IT"
-      },
+      "address": { "@type": "PostalAddress", "addressLocality": "Bergamo", "addressRegion": "Lombardia", "addressCountry": "IT" },
       "knowsLanguage": ["it", "en"],
       "knowsAbout": [
-        "PHP", "Laravel", "MySQL", "Vue.js", "JavaScript", "SCSS",
-        "Ollama", "Python", "Git", "DigitalOcean", "Ubuntu Linux", "WordPress"
+        "Automazione dei processi", "Intelligenza artificiale applicata", "Web scraping", "Python",
+        "PHP", "Laravel", "Vue.js", "MySQL", "Sicurezza delle applicazioni web", "Vulnerability assessment",
+        "OSINT", "Linux", "Cloudflare Workers"
       ],
       "worksFor": { "@id": "https://alessandrobenini.dev/#business" }
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://alessandrobenini.dev/#business",
-      "name": "Alessandro Benini \u2014 Sviluppo software",
+      "name": "Alessandro Benini \u2014 Sviluppo, automazioni e sicurezza",
       "url": "https://alessandrobenini.dev/",
       "vatID": "IT04780390169",
       "founder": { "@id": "https://alessandrobenini.dev/#person" },
       "email": "mailto:beninialessandro8@gmail.com",
       "telephone": "+39 366 198 0902",
       "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bergamo",
-        "addressRegion": "Lombardia",
-        "addressCountry": "IT"
-      },
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Lombardia" },
-        { "@type": "Country", "name": "Italia" }
-      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Bergamo", "addressRegion": "Lombardia", "addressCountry": "IT" },
+      "areaServed": [ { "@type": "AdministrativeArea", "name": "Lombardia" }, { "@type": "Country", "name": "Italia" } ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Servizi",
         "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sviluppo full-stack", "description": "Applicazioni web complete in Laravel + Vue: backend, frontend, database e deploy." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestionali su misura", "description": "Software di gestione aziendale costruiti sul processo reale del cliente." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integrazione AI", "description": "Modelli locali o via API per automatizzare categorizzazione, estrazione dati e generazione di contenuti." } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Capacit\u00e0 extra per team", "description": "Inserimento in team gi\u00e0 avviati per moduli specifici o interi progetti." } }
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automazioni e AI applicata", "description": "Processi manuali trasformati in pipeline che lavorano da sole: raccolta dati, lettura di documenti e immagini con modelli AI, pubblicazione, con controlli in codice." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software su misura", "description": "Gestionali e applicazioni web in Laravel e Vue, dal database al deploy." } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sicurezza delle applicazioni web", "description": "Verifiche di sicurezza di siti e web app con autorizzazione scritta, report con priorit\u00e0 e correzioni, retest." } }
         ]
       }
     },
@@ -531,13 +448,19 @@
 </head>
 <body>
 
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page">
+
 <div class="statusbar">
   <div class="wrap">
-    <span class="status-path">~/<strong>alessandro-benini</strong></span>
+    <a class="status-path" href="#top">~/<strong>alessandro-benini</strong><span class="cursor" aria-hidden="true"></span></a>
     <nav class="status-nav">
       <a href="#servizi" data-i18n="nav.servizi">Servizi</a>
+      <a href="#per-chi" data-i18n="nav.perchi">Per chi</a>
       <a href="#progetti" data-i18n="nav.progetti">Progetti</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#metodo" data-i18n="nav.metodo">Metodo</a>
       <a href="#chi-sono" data-i18n="nav.chisono">Chi sono</a>
       <a href="#contatti" data-i18n="nav.contatti">Contatti</a>
     </nav>
@@ -551,27 +474,28 @@
         <span class="swatch" aria-hidden="true"></span>
         <span data-i18n="theme.toDark">Notte</span>
       </button>
-      <span class="status-live"><span class="status-dot"></span><span class="status-label" data-i18n="status.available">Disponibile per collaborazioni</span></span>
     </div>
   </div>
 </div>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow" data-i18n="hero.eyebrow">Sviluppatore full-stack — Laravel / Vue — Bergamo, IT</span>
-    <h1 data-i18n="hero.title">Capacità full-stack extra, quando il tuo team ne ha bisogno.</h1>
-    <p class="lead" data-i18n="hero.lead">Lavoro con agenzie, studi e altri sviluppatori come partner tecnico: prendo in carico moduli o interi progetti, dal database all'interfaccia, in piena autonomia.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#progetti" data-i18n="hero.cta1">Vedi i progetti</a>
-      <a class="btn btn-ghost" href="#contatti" data-i18n="hero.cta2">Parliamone</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><span class="n">15</span><span class="l" data-i18n="stat.anni">Anni di codice</span></div>
-      <div class="stat"><span class="n">2</span><span class="l" data-i18n="stat.piva">Anni di P.IVA</span></div>
-      <div class="stat"><span class="n">250</span><span class="l" data-i18n="stat.utenti">Utenti picco in un torneo</span></div>
-      <div class="stat"><span class="n">5</span><span class="l" data-i18n="stat.filiali">Filiali su un gestionale</span></div>
+<header class="hero" id="top">
+  <div class="wrap" style="width:100%">
+    <div class="hero-inner">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Sviluppo · Automazioni AI · Sicurezza web — Bergamo, IT</span>
+      <h1><span data-i18n="hero.t1">Software che</span> <span class="hl" data-i18n="hero.t2">lavora da solo.</span><br><span data-i18n="hero.t3">E che</span> <span class="hl2" data-i18n="hero.t4">regge</span> <span data-i18n="hero.t5">quando qualcuno prova a romperlo.</span></h1>
+      <p class="lead" data-i18n="hero.lead">Trasformo processi manuali in automazioni affidabili, costruisco gestionali e web app su misura, e verifico la sicurezza delle applicazioni web con lo sguardo di chi le scrive e di chi le attacca.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#servizi" data-i18n="hero.cta1">Cosa faccio</a>
+        <a class="btn btn-ghost" href="#contatti" data-i18n="hero.cta2">Scrivimi</a>
+      </div>
+      <div class="fronts-mini" role="group" aria-label="Tre fronti">
+        <button type="button" data-front="0"><span class="n">01</span><span data-i18n="mini.0">Automazioni e AI</span></button>
+        <button type="button" data-front="1"><span class="n">02</span><span data-i18n="mini.1">Software su misura</span></button>
+        <button type="button" data-front="2"><span class="n">03</span><span data-i18n="mini.2">Sicurezza web</span></button>
+      </div>
     </div>
   </div>
+  <span class="scroll-hint" aria-hidden="true" data-i18n="hero.scroll">scorri</span>
 </header>
 
 <main>
@@ -580,25 +504,73 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow" data-i18n="servizi.eyebrow">Servizi</span>
-        <h2 data-i18n="servizi.h2">Cosa puoi delegarmi</h2>
+        <h2 data-i18n="servizi.h2">Tre fronti, un solo interlocutore.</h2>
+        <p data-i18n="servizi.p">Quasi nessuno sviluppatore sa anche attaccare, e quasi nessun pentester sa anche costruire. Io faccio tutte e due le cose, sullo stesso progetto.</p>
       </div>
-      <div class="routes reveal">
-        <details class="route">
-          <summary><span class="method">GET</span><span class="path" data-i18n="route1.path">/sviluppo-full-stack</span><span class="chevron">+</span></summary>
-          <div class="route-body"><p data-i18n="route1.body">Applicazioni web complete in Laravel + Vue: backend, frontend, database e deploy. Dal primo commit alla produzione, senza passaggi di mano intermedi.</p></div>
-        </details>
-        <details class="route">
-          <summary><span class="method">GET</span><span class="path" data-i18n="route2.path">/gestionali-su-misura</span><span class="chevron">+</span></summary>
-          <div class="route-body"><p data-i18n="route2.body">Sistemi gestionali e contabili costruiti sulla logica reale del tuo business — non un template adattato. Scadenzari, statistiche, flussi di approvazione, tutto su misura.</p></div>
-        </details>
-        <details class="route">
-          <summary><span class="method">GET</span><span class="path" data-i18n="route3.path">/integrazione-ai</span><span class="chevron">+</span></summary>
-          <div class="route-body"><p data-i18n="route3.body">Integrazione di modelli AI, locali o via API, per automatizzare processi che oggi si fanno a mano: categorizzazione, estrazione dati, generazione di contenuti.</p></div>
-        </details>
-        <details class="route">
-          <summary><span class="method">GET</span><span class="path" data-i18n="route4.path">/capacita-extra</span><span class="chevron">+</span></summary>
-          <div class="route-body"><p data-i18n="route4.body">Mi inserisco in team già avviati per prendere in carico moduli specifici o interi progetti, seguendo gli stessi standard e strumenti già in uso.</p></div>
-        </details>
+
+      <div class="fronts">
+        <article class="front panel reveal" data-front="0">
+          <div class="front-top"><span class="front-n">01</span><span class="front-tag" data-i18n="f0.tag">in testa</span></div>
+          <h3 data-i18n="f0.h">Automazioni e AI applicata</h3>
+          <p data-i18n="f0.p">Prendo un lavoro che oggi qualcuno fa a mano e lo faccio girare da solo. L'AI entra dove le regole fisse non bastano, sempre con controlli in codice che scartano quello che non torna: niente risultati inventati.</p>
+          <ul>
+            <li data-i18n="f0.l1">Raccolta dati da siti, API, PDF e social</li>
+            <li data-i18n="f0.l2">Lettura di documenti e immagini con modelli AI</li>
+            <li data-i18n="f0.l3">Pipeline che pubblicano su sito e social</li>
+            <li data-i18n="f0.l5">Agenti AI con approvazioni umane</li>
+            <li data-i18n="f0.l4">Validatori e test: niente scatole nere</li>
+          </ul>
+        </article>
+
+        <article class="front panel reveal d1" data-front="1">
+          <div class="front-top"><span class="front-n">02</span><span class="front-tag" data-i18n="f1.tag">la base</span></div>
+          <h3 data-i18n="f1.h">Software su misura</h3>
+          <p data-i18n="f1.p">Gestionali e web app in Laravel + Vue, costruiti sul processo reale e non su un template adattato. Dal database all'interfaccia, fino al deploy e alla manutenzione.</p>
+          <ul>
+            <li data-i18n="f1.l1">Gestionali e strumenti interni</li>
+            <li data-i18n="f1.l2">Integrazioni con API di terzi</li>
+            <li data-i18n="f1.l3">Server Linux, deploy, backup</li>
+            <li data-i18n="f1.l4">Evoluzione di progetti esistenti</li>
+          </ul>
+        </article>
+
+        <article class="front panel sec reveal d2" data-front="2">
+          <div class="front-top"><span class="front-n">03</span><span class="front-tag" data-i18n="f2.tag">nuovo</span></div>
+          <h3 data-i18n="f2.h">Sicurezza delle applicazioni web</h3>
+          <p data-i18n="f2.p">Verifico siti e web app come farebbe un attaccante: superficie esposta, login, vulnerabilità tipiche delle applicazioni. Consegno un report chiaro, con priorità e correzioni, e ricontrollo dopo il fix.</p>
+          <ul>
+            <li data-i18n="f2.l1">Vulnerability assessment di web app</li>
+            <li data-i18n="f2.l2">Ricognizione OSINT dell'esposizione esterna</li>
+            <li data-i18n="f2.l3">Portali di login e autenticazione</li>
+            <li data-i18n="f2.l4">Report, correzioni e retest</li>
+          </ul>
+          <div class="front-foot"><strong data-i18n="f2.foot1">Formazione TCM Security completata · esame PNPT in preparazione.</strong> <span data-i18n="f2.foot2">Sempre con autorizzazione scritta e perimetro concordato.</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="per-chi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="perchi.eyebrow">Per chi</span>
+        <h2 data-i18n="perchi.h2">Lavoro con chi ha un problema preciso.</h2>
+      </div>
+      <div class="who">
+        <div class="panel reveal">
+          <span class="eyebrow" data-i18n="who1.eyebrow">Agenzie e software house</span>
+          <h3 data-i18n="who1.h">Lo specialista che chiamate quando il cliente chiede di più.</h3>
+          <p data-i18n="who1.p1">Un'automazione, un'integrazione AI, una domanda come «ma il sito è sicuro?». Ci lavoro da esterno, dietro le quinte, con i vostri strumenti e le vostre regole.</p>
+          <p data-i18n="who1.p2">Il cliente finale resta vostro e io non compaio.</p>
+          <div class="offer sec"><b data-i18n="who1.offerk">Da provare subito</b><span data-i18n="who1.offer">Verifica di sicurezza prima della consegna di un sito, a prezzo fisso, con un report che potete girare al cliente.</span></div>
+        </div>
+        <div class="panel reveal d1">
+          <span class="eyebrow" data-i18n="who2.eyebrow">Aziende</span>
+          <h3 data-i18n="who2.h">Meno ore perse, più garanzie da dare.</h3>
+          <p data-i18n="who2.p1">C'è un processo che ogni settimana si mangia ore di lavoro manuale? Oppure i vostri clienti vi chiedono di dimostrare che i sistemi sono sicuri, magari perché sono nella filiera di aziende soggette alla NIS2?</p>
+          <p data-i18n="who2.p2">Si parte da un problema, un perimetro e un risultato verificabile. Niente progetti infiniti.</p>
+          <div class="offer"><b data-i18n="who2.offerk">Primo passo</b><span data-i18n="who2.offer">Una chiacchierata di mezz'ora sul processo o sull'applicazione: vi dico onestamente se e come posso essere utile.</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -607,33 +579,78 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow" data-i18n="progetti.eyebrow">Progetti</span>
-        <h2 data-i18n="progetti.h2">Un changelog, non un portfolio</h2>
+        <h2 data-i18n="progetti.h2">Lavori, non promesse.</h2>
       </div>
-      <div class="changelog">
-        <article class="entry reveal">
-          <div class="entry-meta"><span class="v">v3</span><span data-i18n="entry1.date">2025 — oggi</span></div>
-          <h3 data-i18n="entry1.title">Gestionale multi-filiale per una rete in franchising</h3>
-          <p data-i18n="entry1.body">Costruito da zero per il gestore di 5 centri in franchising: gestione contabile dei lavori, attese di pagamento, calendario scadenze, premi aziendali per dipendente e globali, statistiche economiche e commerciali. Un vero gestionale, non un cruscotto.</p>
-          <div class="entry-tags"><span>Laravel</span><span>Vue</span><span>MySQL</span><span data-i18n="entry1.tag4">Da zero a produzione</span></div>
+
+      <article class="feature panel reveal">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="live-dot"></span><span data-i18n="ev.meta">In produzione · progetto mio · aggiornato ogni giorno</span></div>
+          <h3><a href="https://eventibergamo.it" target="_blank" rel="noopener">eventibergamo.it</a></h3>
+          <p data-i18n="ev.p1">Una redazione che lavora da sola. Ogni giorno raccoglie gli eventi della provincia di Bergamo da portali, siti dei Comuni e profili Instagram, unisce i doppioni, fa leggere le locandine a un modello AI e scarta con validatori in codice tutto quello che non torna. Poi genera il sito e pubblica su Instagram.</p>
+          <p data-i18n="ev.p2">È la stessa cosa che costruisco per le aziende: un lavoro ripetitivo che diventa un sistema affidabile, con regole scritte e test su ognuna.</p>
+          <div class="tags"><span>Python</span><span data-i18n="ev.t1">Agenti AI</span><span>Scraping</span><span>Playwright</span><span>Instagram Graph API</span><span data-i18n="ev.t2">Sito statico</span><span>Cloudflare Workers</span><span>SEO</span></div>
+        </div>
+        <div class="pipeline" aria-label="Pipeline">
+          <div class="step"><span><span class="k" data-i18n="pl.1k">raccolta</span> — <span data-i18n="pl.1">portali, Comuni, Instagram</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="pl.2k">lettura</span> — <span data-i18n="pl.2">locandine e pagine con l'AI</span></span></div>
+          <div class="step check"><span><span class="k" data-i18n="pl.3k">verifica</span> — <span data-i18n="pl.3">date, luoghi, doppioni, citazioni</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="pl.4k">selezione</span> — <span data-i18n="pl.4">cosa vale la pena oggi</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="pl.5k">pubblicazione</span> — <span data-i18n="pl.5">sito, carosello, storia</span></span></div>
+        </div>
+      </article>
+
+      <article class="feature panel reveal">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="live-dot"></span><span data-i18n="fra.meta">In uso ogni giorno · progetto mio</span></div>
+          <h3 data-i18n="fra.h">Fra — un manager di agenti AI</h3>
+          <p data-i18n="fra.p1">Un manager AI che coordina agenti autonomi, ognuno con il suo campo: due pagine Instagram con i loro siti, ricerche, archivi e scadenze. Assegna gli incarichi, segue come vanno e si ricorda tutto; le azioni ricorrenti partono da sole nei giorni e alle ore stabiliti.</p>
+          <p data-i18n="fra.p2">Le decisioni delicate restano umane: prima di pubblicare, spendere o scegliere chiede conferma, e se non sono al computer mi chiama o mi scrive sul telefono. Ci si parla anche a voce.</p>
+          <p data-i18n="fra.p3">È lo schema che porto nelle aziende: agenti che fanno lavoro vero, con le approvazioni al posto giusto.</p>
+          <div class="tags"><span data-i18n="fra.t1">Multi-agente</span><span>Claude Code</span><span>Python</span><span data-i18n="fra.t2">App Android</span><span data-i18n="fra.t3">Notifiche push</span><span data-i18n="fra.t4">Voce</span><span data-i18n="fra.t5">Plancia web</span></div>
+        </div>
+        <div class="pipeline" aria-label="Fra">
+          <div class="step"><span><span class="k" data-i18n="fl.1k">incarico</span> — <span data-i18n="fl.1">a voce, in chat o ricorrente</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="fl.2k">delega</span> — <span data-i18n="fl.2">all'agente del campo giusto</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="fl.3k">lavoro</span> — <span data-i18n="fl.3">in autonomia, passo per passo</span></span></div>
+          <div class="step check"><span><span class="k" data-i18n="fl.4k">conferma</span> — <span data-i18n="fl.4">prima di ogni azione delicata</span></span></div>
+          <div class="step"><span><span class="k" data-i18n="fl.5k">resoconto</span> — <span data-i18n="fl.5">chiamata o messaggio sul telefono</span></span></div>
+        </div>
+      </article>
+
+      <div class="projects">
+        <article class="project panel reveal">
+          <div class="feature-meta"><span class="v">v3</span><span data-i18n="p1.date">2025 — oggi</span></div>
+          <h4 data-i18n="p1.h">Gestionale multi-filiale per una rete in franchising</h4>
+          <p data-i18n="p1.p">Costruito da zero per il gestore di 5 centri: contabilità dei lavori, attese di pagamento, scadenze, premi per dipendente e globali, statistiche economiche e commerciali.</p>
+          <div class="tags"><span>Laravel</span><span>Vue</span><span>MySQL</span></div>
         </article>
-        <article class="entry reveal">
-          <div class="entry-meta"><span class="v">v2</span><span data-i18n="entry2.date">2024 — 2025</span></div>
-          <h3 data-i18n="entry2.title">opversus.gg — scoreboard tornei League of Legends</h3>
-          <p data-i18n="entry2.body">Sistema di scoreboard competitivo integrato via API Riot, all'interno di una piattaforma esistente per tornei esports. Utilizzato più volte, con un picco di 250 giocatori in competizione contemporanea.</p>
-          <div class="entry-tags"><span>Laravel</span><span>Vue</span><span>API Riot</span></div>
+        <article class="project panel reveal d1">
+          <div class="feature-meta"><span class="v">v2</span><span>2024 — 2025</span></div>
+          <h4 data-i18n="p2.h">opversus.gg — scoreboard per tornei esports</h4>
+          <p data-i18n="p2.p">Scoreboard competitivo integrato via API Riot in una piattaforma di tornei League of Legends esistente, con un picco di 250 giocatori in gara contemporaneamente.</p>
+          <div class="tags"><span>Laravel</span><span>Vue</span><span>API Riot</span></div>
         </article>
-        <article class="entry reveal">
-          <div class="entry-meta"><span class="v">v1</span><span data-i18n="entry3.date">In corso · progetto personale</span></div>
-          <h3 data-i18n="entry3.title">Aggregatore eventi con AI</h3>
-          <p data-i18n="entry3.body">Piattaforma in Laravel Zero che raccoglie e categorizza eventi usando Ollama e API AI per i problemi non risolvibili a regole fisse, poi genera in autonomia i contenuti multimediali da pubblicare.</p>
-          <div class="entry-tags"><span>Laravel Zero</span><span>Ollama</span><span data-i18n="entry3.tag3">Pipeline AI</span></div>
+        <article class="project panel sec reveal d2">
+          <div class="feature-meta"><span class="v">lab</span><span data-i18n="p3.date">2026 — in corso</span></div>
+          <h4 data-i18n="p3.h">Laboratorio di sicurezza offensiva</h4>
+          <p data-i18n="p3.p">Percorso TCM Security: ethical hacking, Active Directory, privilege escalation Windows e Linux, OSINT, pentest esterno e scrittura del report. Ogni tecnica provata in laboratorio e documentata.</p>
+          <div class="tags"><span>Nmap</span><span>Burp Suite</span><span>Metasploit</span><span>sqlmap</span><span>ffuf</span></div>
         </article>
-        <article class="entry reveal">
-          <div class="entry-meta"><span class="v">+</span><span data-i18n="entry4.date">Varie</span></div>
-          <h3 data-i18n="entry4.title">Siti WordPress</h3>
-          <p data-i18n="entry4.body">Sviluppo e personalizzazione di siti WordPress per clienti diversi, da esigenze semplici a integrazioni su misura.</p>
-          <div class="entry-tags"><span>WordPress</span><span>PHP</span></div>
-        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="metodo.eyebrow">Metodo</span>
+        <h2 data-i18n="metodo.h2">Costruire, poi provare a rompere.</h2>
+      </div>
+      <div class="method reveal">
+        <div class="mstep"><span class="n">01</span><h4 data-i18n="m1.h">Capisco il processo</h4><p data-i18n="m1.p">Prima del codice, come funziona davvero il lavoro: chi fa cosa, dove si perde tempo, cosa non può sbagliare.</p></div>
+        <div class="mstep"><span class="n">02</span><h4 data-i18n="m2.h">Costruisco</h4><p data-i18n="m2.p">Un pezzo per volta, in produzione presto, con regole scritte e test che le tengono ferme.</p></div>
+        <div class="mstep sec"><span class="n">03</span><h4 data-i18n="m3.h">Provo a romperlo</h4><p data-i18n="m3.p">Lo guardo come un attaccante: accessi, input, dati esposti. Quello che trovo lo sistemo prima di consegnare.</p></div>
+        <div class="mstep"><span class="n">04</span><h4 data-i18n="m4.h">Consegno e resto</h4><p data-i18n="m4.p">Documentazione, passaggio di consegne e manutenzione. Un sistema che lavora da solo va anche tenuto d'occhio.</p></div>
       </div>
     </div>
   </section>
@@ -642,29 +659,14 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow" data-i18n="stack.eyebrow">Stack</span>
-        <h2 data-i18n="stack.h2">Strumenti che uso davvero</h2>
+        <h2 data-i18n="stack.h2">Strumenti che uso davvero.</h2>
       </div>
       <div class="stackgrid reveal">
-        <div class="stackgroup">
-          <span class="eyebrow">Backend</span>
-          <div class="stacktags"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
-        </div>
-        <div class="stackgroup">
-          <span class="eyebrow">Frontend</span>
-          <div class="stacktags"><span>Vue.js</span><span>JavaScript</span><span>SCSS</span><span>HTML5 / CSS3</span></div>
-        </div>
-        <div class="stackgroup">
-          <span class="eyebrow" data-i18n="stack.ai">AI & automazione</span>
-          <div class="stacktags"><span>Ollama</span><span>API AI</span><span>Python</span></div>
-        </div>
-        <div class="stackgroup">
-          <span class="eyebrow" data-i18n="stack.infra">Infrastruttura</span>
-          <div class="stacktags"><span>Git</span><span>DigitalOcean</span><span>Ubuntu Linux</span></div>
-        </div>
-        <div class="stackgroup">
-          <span class="eyebrow" data-i18n="stack.altro">Esplorati in progetti personali</span>
-          <div class="stacktags"><span>Java</span><span>C#</span><span>Go</span><span>Bash</span></div>
-        </div>
+        <div class="stackgroup"><span class="eyebrow" data-i18n="stack.ai">AI e automazione</span><div class="stacktags"><span>Python</span><span data-i18n="stack.llm">API di modelli AI</span><span data-i18n="stack.agents">Agenti AI</span><span>Ollama</span><span>Playwright</span><span>Scraping</span></div></div>
+        <div class="stackgroup"><span class="eyebrow">Backend</span><div class="stacktags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>SQLite</span><span>REST API</span></div></div>
+        <div class="stackgroup"><span class="eyebrow">Frontend</span><div class="stacktags"><span>Vue.js</span><span>JavaScript</span><span>HTML / CSS</span><span>WordPress</span></div></div>
+        <div class="stackgroup sec"><span class="eyebrow" data-i18n="stack.sec">Sicurezza</span><div class="stacktags"><span>Nmap</span><span>Burp Suite</span><span>Metasploit</span><span>sqlmap</span><span>ffuf</span><span>Hydra</span><span>OSINT</span></div></div>
+        <div class="stackgroup"><span class="eyebrow" data-i18n="stack.infra">Infrastruttura</span><div class="stacktags"><span>Linux</span><span>Git</span><span>DigitalOcean</span><span>Cloudflare</span><span>Bash</span></div></div>
       </div>
     </div>
   </section>
@@ -672,10 +674,17 @@
   <section id="chi-sono">
     <div class="wrap">
       <div class="about">
-        <div class="about-label reveal" data-i18n="about.label">Chi sono</div>
-        <div class="about-body reveal">
-          <p data-i18n="about.p1">Ho 26 anni e sono di Bergamo. Programmo dagli 11 anni — molto prima di sapere cosa fosse una partita IVA. Il liceo scientifico a indirizzo scienze applicate mi ha dato le basi tecniche; la laurea in International Politics, Law and Economics mi ha insegnato a leggere un problema prima di scrivere una riga di codice, cosa che si rivela utile ogni volta che il progetto è un gestionale e non un semplice sito.</p>
-          <p data-i18n="about.p2">Da quasi due anni ho la partita IVA e collaboro stabilmente con un duo di sviluppatori già avviato, oltre a seguire progetti in autonomia. Uso Linux ogni giorno, anche come sistema desktop, e nel tempo libero continuo a costruire progetti personali — di solito è lì che imparo le cose che poi porto nei progetti dei clienti.</p>
+        <div class="about-side reveal">
+          <span class="eyebrow" data-i18n="about.label">Chi sono</span><br><br>
+          <span class="k">Alessandro Benini</span><br>
+          <span data-i18n="about.s1">26 anni · Bergamo</span><br>
+          <span data-i18n="about.s2">P.IVA dal 2024</span><br>
+          <span data-i18n="about.s3">Italiano · inglese C1</span>
+        </div>
+        <div class="about-body reveal d1">
+          <p data-i18n="about.p1">Programmo dagli 11 anni. Il liceo scientifico a indirizzo informatico mi ha dato le basi tecniche; la laurea in International Politics, Law and Economics mi ha insegnato a leggere un problema prima di scrivere una riga di codice, cosa che conta ogni volta che il progetto è un processo aziendale e non un semplice sito.</p>
+          <p data-i18n="about.p2">Dal 2024 lavoro con partita IVA per agenzie, studi e aziende. Negli ultimi anni mi sono concentrato su due cose: far lavorare l'AI dentro sistemi affidabili, e capire come si attacca un'applicazione. La seconda rende migliore la prima: chi sa come si entra scrive codice che non lascia porte aperte.</p>
+          <p data-i18n="about.p3">Uso Linux ogni giorno, anche come desktop, e continuo a costruire progetti miei: è lì che imparo le cose che poi porto nei lavori dei clienti.</p>
         </div>
       </div>
     </div>
@@ -683,33 +692,20 @@
 
   <section id="contatti">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="contact panel reveal">
         <span class="eyebrow" data-i18n="contatti.eyebrow">Contatti</span>
-        <h2 data-i18n="contatti.h2">Cerco collaborazioni in Lombardia, anche da remoto</h2>
-      </div>
-      <div class="contact-panel reveal">
-        <div class="contact-top">
-          <span class="method">POST</span><span class="path" data-i18n="contatti.path">/contatti</span>
+        <h2 data-i18n="contatti.h2">Hai un processo da automatizzare o un'applicazione da mettere alla prova?</h2>
+        <p data-i18n="contatti.note">Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico onestamente se posso essere utile.</p>
+        <div class="hero-cta" style="margin-bottom:2rem">
+          <a class="btn btn-primary" href="mailto:beninialessandro8@gmail.com" data-i18n="contatti.cta1">Scrivimi una mail</a>
+          <a class="btn btn-ghost" href="https://wa.me/393661980902" data-i18n="contatti.cta2">WhatsApp</a>
         </div>
         <div class="contact-fields">
-          <div>
-            <span class="field-k">Email</span>
-            <span class="field-v"><a href="mailto:beninialessandro8@gmail.com">beninialessandro8@gmail.com</a></span>
-          </div>
-          <div>
-            <span class="field-k" data-i18n="contatti.tel">Telefono / WhatsApp</span>
-            <span class="field-v"><a href="https://wa.me/393661980902">+39 366 198 0902</a></span>
-          </div>
-          <div>
-            <span class="field-k" data-i18n="contatti.piva">P.IVA</span>
-            <span class="field-v">04780390169</span>
-          </div>
-          <div>
-            <span class="field-k" data-i18n="contatti.base">Base</span>
-            <span class="field-v" data-i18n="contatti.baseval">Bergamo — disponibile su Lombardia e da remoto</span>
-          </div>
+          <div><span class="field-k">Email</span><span class="field-v"><a href="mailto:beninialessandro8@gmail.com">beninialessandro8@gmail.com</a></span></div>
+          <div><span class="field-k" data-i18n="contatti.tel">Telefono / WhatsApp</span><span class="field-v"><a href="https://wa.me/393661980902">+39 366 198 0902</a></span></div>
+          <div><span class="field-k" data-i18n="contatti.piva">P.IVA</span><span class="field-v">04780390169</span></div>
+          <div><span class="field-k" data-i18n="contatti.base">Base</span><span class="field-v" data-i18n="contatti.baseval">Bergamo · Lombardia e remoto</span></div>
         </div>
-        <p class="contact-note" data-i18n="contatti.note">Il primo confronto è senza impegno: raccontami il progetto o il tipo di supporto che ti serve, e ti dico onestamente se posso essere utile.</p>
       </div>
     </div>
   </section>
@@ -723,71 +719,143 @@
   </div>
 </footer>
 
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // ---------- translations ----------
   var translations = {
-    'nav.servizi': { it:'Servizi', en:'Services' },
-    'nav.progetti': { it:'Progetti', en:'Projects' },
-    'nav.stack': { it:'Stack', en:'Stack' },
-    'nav.chisono': { it:'Chi sono', en:'About' },
-    'nav.contatti': { it:'Contatti', en:'Contact' },
-    'theme.toDark': { it:'Notte', en:'Night' },
-    'theme.toLight': { it:'Giorno', en:'Day' },
-    'status.available': { it:'Disponibile per collaborazioni', en:'Available for collaborations' },
-    'hero.eyebrow': { it:'Sviluppatore full-stack — Laravel / Vue — Bergamo, IT', en:'Full-stack developer — Laravel / Vue — Bergamo, Italy' },
-    'hero.title': { it:'Capacità full-stack extra, quando il tuo team ne ha bisogno.', en:'Extra full-stack capacity, whenever your team needs it.' },
-    'hero.lead': { it:'Lavoro con agenzie, studi e altri sviluppatori come partner tecnico: prendo in carico moduli o interi progetti, dal database all\u2019interfaccia, in piena autonomia.', en:'I work with agencies, studios and other developers as a technical partner: I take on modules or entire projects, from the database to the interface, fully independently.' },
-    'hero.cta1': { it:'Vedi i progetti', en:'See the projects' },
-    'hero.cta2': { it:'Parliamone', en:'Get in touch' },
-    'stat.anni': { it:'Anni di codice', en:'Years of code' },
-    'stat.piva': { it:'Anni di P.IVA', en:'Years freelancing' },
-    'stat.utenti': { it:'Utenti picco in un torneo', en:'Peak users in a tournament' },
-    'stat.filiali': { it:'Filiali su un gestionale', en:'Branches on one system' },
-    'servizi.eyebrow': { it:'Servizi', en:'Services' },
-    'servizi.h2': { it:'Cosa puoi delegarmi', en:'What you can hand off to me' },
-    'route1.path': { it:'/sviluppo-full-stack', en:'/full-stack-development' },
-    'route1.body': { it:'Applicazioni web complete in Laravel + Vue: backend, frontend, database e deploy. Dal primo commit alla produzione, senza passaggi di mano intermedi.', en:'Complete web applications in Laravel + Vue: backend, frontend, database and deploy. From the first commit to production, with no hand-offs in between.' },
-    'route2.path': { it:'/gestionali-su-misura', en:'/custom-business-systems' },
-    'route2.body': { it:'Sistemi gestionali e contabili costruiti sulla logica reale del tuo business — non un template adattato. Scadenzari, statistiche, flussi di approvazione, tutto su misura.', en:'Management and accounting systems built around your business\u2019 real logic — not an adapted template. Deadlines, statistics, approval flows, all custom-built.' },
-    'route3.path': { it:'/integrazione-ai', en:'/ai-integration' },
-    'route3.body': { it:'Integrazione di modelli AI, locali o via API, per automatizzare processi che oggi si fanno a mano: categorizzazione, estrazione dati, generazione di contenuti.', en:'Integration of AI models, local or via API, to automate processes that are currently done by hand: categorization, data extraction, content generation.' },
-    'route4.path': { it:'/capacita-extra', en:'/extra-capacity' },
-    'route4.body': { it:'Mi inserisco in team già avviati per prendere in carico moduli specifici o interi progetti, seguendo gli stessi standard e strumenti già in uso.', en:'I join teams already in motion to take on specific modules or entire projects, following the standards and tools already in place.' },
-    'progetti.eyebrow': { it:'Progetti', en:'Projects' },
-    'progetti.h2': { it:'Un changelog, non un portfolio', en:'A changelog, not a portfolio' },
-    'entry1.date': { it:'2025 — oggi', en:'2025 — present' },
-    'entry1.title': { it:'Gestionale multi-filiale per una rete in franchising', en:'Multi-branch business system for a franchise network' },
-    'entry1.body': { it:'Costruito da zero per il gestore di 5 centri in franchising: gestione contabile dei lavori, attese di pagamento, calendario scadenze, premi aziendali per dipendente e globali, statistiche economiche e commerciali. Un vero gestionale, non un cruscotto.', en:'Built from scratch for the operator of 5 franchise branches: job accounting, payment tracking, deadline calendar, per-employee and company-wide bonus schemes, financial and sales statistics. A real business system, not a dashboard.' },
-    'entry1.tag4': { it:'Da zero a produzione', en:'Zero to production' },
-    'entry2.date': { it:'2024 — 2025', en:'2024 — 2025' },
-    'entry2.title': { it:'opversus.gg — scoreboard tornei League of Legends', en:'opversus.gg — League of Legends tournament scoreboard' },
-    'entry2.body': { it:'Sistema di scoreboard competitivo integrato via API Riot, all\u2019interno di una piattaforma esistente per tornei esports. Utilizzato più volte, con un picco di 250 giocatori in competizione contemporanea.', en:'Competitive scoreboard system integrated via the Riot API, inside an existing esports tournament platform. Used multiple times, with a peak of 250 players competing at once.' },
-    'entry3.date': { it:'In corso · progetto personale', en:'Ongoing · personal project' },
-    'entry3.title': { it:'Aggregatore eventi con AI', en:'AI-powered event aggregator' },
-    'entry3.body': { it:'Piattaforma in Laravel Zero che raccoglie e categorizza eventi usando Ollama e API AI per i problemi non risolvibili a regole fisse, poi genera in autonomia i contenuti multimediali da pubblicare.', en:'A Laravel Zero platform that collects and categorizes events using Ollama and AI APIs for problems that fixed rules can\u2019t solve, then generates the media content to publish on its own.' },
-    'entry3.tag3': { it:'Pipeline AI', en:'AI pipeline' },
-    'entry4.date': { it:'Varie', en:'Various' },
-    'entry4.title': { it:'Siti WordPress', en:'WordPress sites' },
-    'entry4.body': { it:'Sviluppo e personalizzazione di siti WordPress per clienti diversi, da esigenze semplici a integrazioni su misura.', en:'Development and customization of WordPress sites for different clients, from simple needs to custom integrations.' },
-    'stack.eyebrow': { it:'Stack', en:'Stack' },
-    'stack.h2': { it:'Strumenti che uso davvero', en:'Tools I actually use' },
-    'stack.ai': { it:'AI & automazione', en:'AI & automation' },
-    'stack.infra': { it:'Infrastruttura', en:'Infrastructure' },
-    'stack.altro': { it:'Esplorati in progetti personali', en:'Explored in personal projects' },
-    'about.label': { it:'Chi sono', en:'About' },
-    'about.p1': { it:'Ho 26 anni e sono di Bergamo. Programmo dagli 11 anni — molto prima di sapere cosa fosse una partita IVA. Il liceo scientifico a indirizzo scienze applicate mi ha dato le basi tecniche; la laurea in International Politics, Law and Economics mi ha insegnato a leggere un problema prima di scrivere una riga di codice, cosa che si rivela utile ogni volta che il progetto è un gestionale e non un semplice sito.', en:'I\u2019m 26 and based in Bergamo. I\u2019ve been programming since I was 11 — long before I knew what a VAT number was. Scientific high school gave me the technical foundations; a degree in International Politics, Law and Economics taught me to read a problem before writing a line of code, which turns out to matter every time the project is a business system rather than a simple website.' },
-    'about.p2': { it:'Da quasi due anni ho la partita IVA e collaboro stabilmente con un duo di sviluppatori già avviato, oltre a seguire progetti in autonomia. Uso Linux ogni giorno, anche come sistema desktop, e nel tempo libero continuo a costruire progetti personali — di solito è lì che imparo le cose che poi porto nei progetti dei clienti.', en:'I\u2019ve been self-employed for almost two years now, working steadily with an established two-person dev team alongside projects I run on my own. I use Linux every day, including as my desktop system, and in my free time I keep building personal projects — usually where I learn the things I later bring into client work.' },
-    'contatti.eyebrow': { it:'Contatti', en:'Contact' },
-    'contatti.h2': { it:'Cerco collaborazioni in Lombardia, anche da remoto', en:'Looking for collaborations across Lombardy, remote welcome' },
-    'contatti.path': { it:'/contatti', en:'/contact' },
-    'contatti.tel': { it:'Telefono / WhatsApp', en:'Phone / WhatsApp' },
-    'contatti.piva': { it:'P.IVA', en:'VAT number' },
-    'contatti.base': { it:'Base', en:'Location' },
-    'contatti.baseval': { it:'Bergamo — disponibile su Lombardia e da remoto', en:'Bergamo — available across Lombardy and remote' },
-    'contatti.note': { it:'Il primo confronto è senza impegno: raccontami il progetto o il tipo di supporto che ti serve, e ti dico onestamente se posso essere utile.', en:'The first conversation is no-obligation: tell me about the project or the kind of support you need, and I\u2019ll tell you honestly whether I can help.' },
-    'footer.line': { it:'Alessandro Benini · P.IVA 04780390169 · Bergamo, IT', en:'Alessandro Benini · VAT IT04780390169 · Bergamo, Italy' }
+    'nav.servizi':{it:'Servizi',en:'Services'},
+    'nav.perchi':{it:'Per chi',en:'Who for'},
+    'nav.progetti':{it:'Progetti',en:'Projects'},
+    'nav.metodo':{it:'Metodo',en:'Method'},
+    'nav.chisono':{it:'Chi sono',en:'About'},
+    'nav.contatti':{it:'Contatti',en:'Contact'},
+    'theme.toDark':{it:'Notte',en:'Night'},
+    'theme.toLight':{it:'Giorno',en:'Day'},
+    'hero.eyebrow':{it:'Sviluppo · Automazioni AI · Sicurezza web — Bergamo, IT',en:'Software · AI automation · Web security — Bergamo, Italy'},
+    'hero.t1':{it:'Software che',en:'Software that'},
+    'hero.t2':{it:'lavora da solo.',en:'runs on its own.'},
+    'hero.t3':{it:'E che',en:'And'},
+    'hero.t4':{it:'regge',en:'holds up'},
+    'hero.t5':{it:'quando qualcuno prova a romperlo.',en:'when someone tries to break it.'},
+    'hero.lead':{it:'Trasformo processi manuali in automazioni affidabili, costruisco gestionali e web app su misura, e verifico la sicurezza delle applicazioni web con lo sguardo di chi le scrive e di chi le attacca.',en:'I turn manual processes into reliable automations, build custom business software and web apps, and test the security of web applications through the eyes of someone who writes them and someone who attacks them.'},
+    'hero.cta1':{it:'Cosa faccio',en:'What I do'},
+    'hero.cta2':{it:'Scrivimi',en:'Get in touch'},
+    'hero.scroll':{it:'scorri',en:'scroll'},
+    'mini.0':{it:'Automazioni e AI',en:'Automation & AI'},
+    'mini.1':{it:'Software su misura',en:'Custom software'},
+    'mini.2':{it:'Sicurezza web',en:'Web security'},
+    'servizi.eyebrow':{it:'Servizi',en:'Services'},
+    'servizi.h2':{it:'Tre fronti, un solo interlocutore.',en:'Three fronts, one point of contact.'},
+    'servizi.p':{it:'Quasi nessuno sviluppatore sa anche attaccare, e quasi nessun pentester sa anche costruire. Io faccio tutte e due le cose, sullo stesso progetto.',en:'Few developers know how to attack, and few pentesters know how to build. I do both, on the same project.'},
+    'f0.tag':{it:'in testa',en:'lead'},
+    'f0.h':{it:'Automazioni e AI applicata',en:'Automation & applied AI'},
+    'f0.p':{it:'Prendo un lavoro che oggi qualcuno fa a mano e lo faccio girare da solo. L\u2019AI entra dove le regole fisse non bastano, sempre con controlli in codice che scartano quello che non torna: niente risultati inventati.',en:'I take work someone does by hand today and make it run on its own. AI steps in where fixed rules fall short, always behind code checks that discard anything that doesn\u2019t add up: no made-up results.'},
+    'f0.l1':{it:'Raccolta dati da siti, API, PDF e social',en:'Data collection from sites, APIs, PDFs and social'},
+    'f0.l2':{it:'Lettura di documenti e immagini con modelli AI',en:'Reading documents and images with AI models'},
+    'f0.l3':{it:'Pipeline che pubblicano su sito e social',en:'Pipelines that publish to web and social'},
+    'f0.l4':{it:'Validatori e test: niente scatole nere',en:'Validators and tests: no black boxes'},
+    'f1.tag':{it:'la base',en:'the core'},
+    'f1.h':{it:'Software su misura',en:'Custom software'},
+    'f1.p':{it:'Gestionali e web app in Laravel + Vue, costruiti sul processo reale e non su un template adattato. Dal database all\u2019interfaccia, fino al deploy e alla manutenzione.',en:'Business systems and web apps in Laravel + Vue, built around the real process rather than an adapted template. From database to interface, through deploy and maintenance.'},
+    'f1.l1':{it:'Gestionali e strumenti interni',en:'Business systems and internal tools'},
+    'f1.l2':{it:'Integrazioni con API di terzi',en:'Third-party API integrations'},
+    'f1.l3':{it:'Server Linux, deploy, backup',en:'Linux servers, deploy, backups'},
+    'f1.l4':{it:'Evoluzione di progetti esistenti',en:'Evolving existing projects'},
+    'f2.tag':{it:'nuovo',en:'new'},
+    'f2.h':{it:'Sicurezza delle applicazioni web',en:'Web application security'},
+    'f2.p':{it:'Verifico siti e web app come farebbe un attaccante: superficie esposta, login, vulnerabilità tipiche delle applicazioni. Consegno un report chiaro, con priorità e correzioni, e ricontrollo dopo il fix.',en:'I test sites and web apps the way an attacker would: exposed surface, logins, typical application vulnerabilities. You get a clear report with priorities and fixes, and I retest after the fix.'},
+    'f2.l1':{it:'Vulnerability assessment di web app',en:'Web app vulnerability assessment'},
+    'f2.l2':{it:'Ricognizione OSINT dell\u2019esposizione esterna',en:'OSINT review of external exposure'},
+    'f2.l3':{it:'Portali di login e autenticazione',en:'Login portals and authentication'},
+    'f2.l4':{it:'Report, correzioni e retest',en:'Report, fixes and retest'},
+    'f2.foot1':{it:'Formazione TCM Security completata · esame PNPT in preparazione.',en:'TCM Security training completed · PNPT exam in preparation.'},
+    'f2.foot2':{it:'Sempre con autorizzazione scritta e perimetro concordato.',en:'Always with written authorization and an agreed scope.'},
+    'perchi.eyebrow':{it:'Per chi',en:'Who for'},
+    'perchi.h2':{it:'Lavoro con chi ha un problema preciso.',en:'I work with people who have a specific problem.'},
+    'who1.eyebrow':{it:'Agenzie e software house',en:'Agencies and software houses'},
+    'who1.h':{it:'Lo specialista che chiamate quando il cliente chiede di più.',en:'The specialist you call when a client asks for more.'},
+    'who1.p1':{it:'Un\u2019automazione, un\u2019integrazione AI, una domanda come «ma il sito è sicuro?». Ci lavoro da esterno, dietro le quinte, con i vostri strumenti e le vostre regole.',en:'An automation, an AI integration, a question like \u201cis the site actually secure?\u201d. I work on it externally, behind the scenes, with your tools and your rules.'},
+    'who1.p2':{it:'Il cliente finale resta vostro e io non compaio.',en:'The end client stays yours, and I stay out of sight.'},
+    'who1.offerk':{it:'Da provare subito',en:'Easy first step'},
+    'who1.offer':{it:'Verifica di sicurezza prima della consegna di un sito, a prezzo fisso, con un report che potete girare al cliente.',en:'A fixed-price security check before a site goes live, with a report you can pass on to your client.'},
+    'who2.eyebrow':{it:'Aziende',en:'Companies'},
+    'who2.h':{it:'Meno ore perse, più garanzie da dare.',en:'Fewer hours lost, more assurance to give.'},
+    'who2.p1':{it:'C\u2019è un processo che ogni settimana si mangia ore di lavoro manuale? Oppure i vostri clienti vi chiedono di dimostrare che i sistemi sono sicuri, magari perché sono nella filiera di aziende soggette alla NIS2?',en:'Is there a process eating hours of manual work every week? Or are your clients asking you to prove your systems are secure, perhaps because you are in the supply chain of companies subject to NIS2?'},
+    'who2.p2':{it:'Si parte da un problema, un perimetro e un risultato verificabile. Niente progetti infiniti.',en:'We start from one problem, one scope and a verifiable result. No endless projects.'},
+    'who2.offerk':{it:'Primo passo',en:'First step'},
+    'who2.offer':{it:'Una chiacchierata di mezz\u2019ora sul processo o sull\u2019applicazione: vi dico onestamente se e come posso essere utile.',en:'A half-hour call about the process or the application: I\u2019ll tell you honestly whether and how I can help.'},
+    'progetti.eyebrow':{it:'Progetti',en:'Projects'},
+    'progetti.h2':{it:'Lavori, non promesse.',en:'Work, not promises.'},
+    'ev.meta':{it:'In produzione · progetto mio · aggiornato ogni giorno',en:'In production · my own project · updated daily'},
+    'ev.p1':{it:'Una redazione che lavora da sola. Ogni giorno raccoglie gli eventi della provincia di Bergamo da portali, siti dei Comuni e profili Instagram, unisce i doppioni, fa leggere le locandine a un modello AI e scarta con validatori in codice tutto quello che non torna. Poi genera il sito e pubblica su Instagram.',en:'A newsroom that runs itself. Every day it collects events across the province of Bergamo from portals, town council sites and Instagram profiles, merges duplicates, has an AI model read the posters and uses code validators to drop anything that doesn\u2019t add up. Then it builds the site and posts to Instagram.'},
+    'ev.p2':{it:'È la stessa cosa che costruisco per le aziende: un lavoro ripetitivo che diventa un sistema affidabile, con regole scritte e test su ognuna.',en:'It\u2019s the same thing I build for companies: repetitive work turned into a reliable system, with written rules and a test for each one.'},
+    'ev.t1':{it:'Agenti AI',en:'AI agents'},
+    'ev.t2':{it:'Sito statico',en:'Static site'},
+    'pl.1k':{it:'raccolta',en:'collect'}, 'pl.1':{it:'portali, Comuni, Instagram',en:'portals, councils, Instagram'},
+    'pl.2k':{it:'lettura',en:'read'}, 'pl.2':{it:'locandine e pagine con l\u2019AI',en:'posters and pages with AI'},
+    'pl.3k':{it:'verifica',en:'verify'}, 'pl.3':{it:'date, luoghi, doppioni, citazioni',en:'dates, venues, duplicates, quotes'},
+    'pl.4k':{it:'selezione',en:'select'}, 'pl.4':{it:'cosa vale la pena oggi',en:'what\u2019s worth it today'},
+    'pl.5k':{it:'pubblicazione',en:'publish'}, 'pl.5':{it:'sito, carosello, storia',en:'site, carousel, story'},
+    'fra.meta':{it:'In uso ogni giorno · progetto mio',en:'In daily use · my own project'},
+    'fra.h':{it:'Fra — un manager di agenti AI',en:'Fra — a manager of AI agents'},
+    'fra.p1':{it:'Un manager AI che coordina agenti autonomi, ognuno con il suo campo: due pagine Instagram con i loro siti, ricerche, archivi e scadenze. Assegna gli incarichi, segue come vanno e si ricorda tutto; le azioni ricorrenti partono da sole nei giorni e alle ore stabiliti.',en:'An AI manager coordinating autonomous agents, each with its own field: two Instagram pages with their websites, research, archives and deadlines. It assigns the work, follows how it goes and remembers everything; recurring jobs start on their own on the chosen days and times.'},
+    'fra.p2':{it:'Le decisioni delicate restano umane: prima di pubblicare, spendere o scegliere chiede conferma, e se non sono al computer mi chiama o mi scrive sul telefono. Ci si parla anche a voce.',en:'Sensitive decisions stay human: before publishing, spending or choosing it asks for confirmation, and if I am away from the computer it calls or texts my phone. You can also talk to it.'},
+    'fra.p3':{it:'È lo schema che porto nelle aziende: agenti che fanno lavoro vero, con le approvazioni al posto giusto.',en:'It is the pattern I bring to companies: agents doing real work, with approvals in the right places.'},
+    'fra.t1':{it:'Multi-agente',en:'Multi-agent'},
+    'fra.t2':{it:'App Android',en:'Android app'},
+    'fra.t3':{it:'Notifiche push',en:'Push notifications'},
+    'fra.t4':{it:'Voce',en:'Voice'},
+    'fra.t5':{it:'Plancia web',en:'Web console'},
+    'fl.1k':{it:'incarico',en:'request'}, 'fl.1':{it:'a voce, in chat o ricorrente',en:'by voice, chat or schedule'},
+    'fl.2k':{it:'delega',en:'delegate'}, 'fl.2':{it:'all\u2019agente del campo giusto',en:'to the right agent'},
+    'fl.3k':{it:'lavoro',en:'work'}, 'fl.3':{it:'in autonomia, passo per passo',en:'on its own, step by step'},
+    'fl.4k':{it:'conferma',en:'confirm'}, 'fl.4':{it:'prima di ogni azione delicata',en:'before any sensitive action'},
+    'fl.5k':{it:'resoconto',en:'report'}, 'fl.5':{it:'chiamata o messaggio sul telefono',en:'phone call or message'},
+    'f0.l5':{it:'Agenti AI con approvazioni umane',en:'AI agents with human approvals'},
+    'p1.date':{it:'2025 — oggi',en:'2025 — present'},
+    'p1.h':{it:'Gestionale multi-filiale per una rete in franchising',en:'Multi-branch system for a franchise network'},
+    'p1.p':{it:'Costruito da zero per il gestore di 5 centri: contabilità dei lavori, attese di pagamento, scadenze, premi per dipendente e globali, statistiche economiche e commerciali.',en:'Built from scratch for the operator of 5 branches: job accounting, pending payments, deadlines, per-employee and company-wide bonuses, financial and sales statistics.'},
+    'p2.h':{it:'opversus.gg — scoreboard per tornei esports',en:'opversus.gg — esports tournament scoreboard'},
+    'p2.p':{it:'Scoreboard competitivo integrato via API Riot in una piattaforma di tornei League of Legends esistente, con un picco di 250 giocatori in gara contemporaneamente.',en:'Competitive scoreboard integrated via the Riot API into an existing League of Legends tournament platform, peaking at 250 players competing at once.'},
+    'p3.date':{it:'2026 — in corso',en:'2026 — ongoing'},
+    'p3.h':{it:'Laboratorio di sicurezza offensiva',en:'Offensive security lab'},
+    'p3.p':{it:'Percorso TCM Security: ethical hacking, Active Directory, privilege escalation Windows e Linux, OSINT, pentest esterno e scrittura del report. Ogni tecnica provata in laboratorio e documentata.',en:'TCM Security track: ethical hacking, Active Directory, Windows and Linux privilege escalation, OSINT, external pentesting and report writing. Every technique practised in a lab and documented.'},
+    'metodo.eyebrow':{it:'Metodo',en:'Method'},
+    'metodo.h2':{it:'Costruire, poi provare a rompere.',en:'Build it, then try to break it.'},
+    'm1.h':{it:'Capisco il processo',en:'Understand the process'},
+    'm1.p':{it:'Prima del codice, come funziona davvero il lavoro: chi fa cosa, dove si perde tempo, cosa non può sbagliare.',en:'Before any code: how the work really happens, who does what, where time is lost, what must never go wrong.'},
+    'm2.h':{it:'Costruisco',en:'Build'},
+    'm2.p':{it:'Un pezzo per volta, in produzione presto, con regole scritte e test che le tengono ferme.',en:'One piece at a time, in production early, with written rules and tests that hold them in place.'},
+    'm3.h':{it:'Provo a romperlo',en:'Try to break it'},
+    'm3.p':{it:'Lo guardo come un attaccante: accessi, input, dati esposti. Quello che trovo lo sistemo prima di consegnare.',en:'I look at it like an attacker: access, input, exposed data. Whatever I find gets fixed before delivery.'},
+    'm4.h':{it:'Consegno e resto',en:'Deliver and stay'},
+    'm4.p':{it:'Documentazione, passaggio di consegne e manutenzione. Un sistema che lavora da solo va anche tenuto d\u2019occhio.',en:'Documentation, handover and maintenance. A system that runs on its own still needs someone watching it.'},
+    'stack.eyebrow':{it:'Stack',en:'Stack'},
+    'stack.h2':{it:'Strumenti che uso davvero.',en:'Tools I actually use.'},
+    'stack.ai':{it:'AI e automazione',en:'AI & automation'},
+    'stack.llm':{it:'API di modelli AI',en:'AI model APIs'},
+    'stack.agents':{it:'Agenti AI',en:'AI agents'},
+    'stack.sec':{it:'Sicurezza',en:'Security'},
+    'stack.infra':{it:'Infrastruttura',en:'Infrastructure'},
+    'about.label':{it:'Chi sono',en:'About'},
+    'about.s1':{it:'26 anni · Bergamo',en:'26 · Bergamo, Italy'},
+    'about.s2':{it:'P.IVA dal 2024',en:'Self-employed since 2024'},
+    'about.s3':{it:'Italiano · inglese C1',en:'Italian · English C1'},
+    'about.p1':{it:'Programmo dagli 11 anni. Il liceo scientifico a indirizzo informatico mi ha dato le basi tecniche; la laurea in International Politics, Law and Economics mi ha insegnato a leggere un problema prima di scrivere una riga di codice, cosa che conta ogni volta che il progetto è un processo aziendale e non un semplice sito.',en:'I\u2019ve been programming since I was 11. A computer-science-track scientific high school gave me the technical foundations; a degree in International Politics, Law and Economics taught me to read a problem before writing a line of code, which matters every time the project is a business process rather than a simple website.'},
+    'about.p2':{it:'Dal 2024 lavoro con partita IVA per agenzie, studi e aziende. Negli ultimi anni mi sono concentrato su due cose: far lavorare l\u2019AI dentro sistemi affidabili, e capire come si attacca un\u2019applicazione. La seconda rende migliore la prima: chi sa come si entra scrive codice che non lascia porte aperte.',en:'Since 2024 I\u2019ve been working independently for agencies, studios and companies. Lately I\u2019ve focused on two things: making AI work inside reliable systems, and understanding how applications get attacked. The second makes the first better: if you know how people get in, you write code that leaves no doors open.'},
+    'about.p3':{it:'Uso Linux ogni giorno, anche come desktop, e continuo a costruire progetti miei: è lì che imparo le cose che poi porto nei lavori dei clienti.',en:'I use Linux every day, desktop included, and keep building my own projects: that\u2019s where I learn what I later bring to client work.'},
+    'contatti.eyebrow':{it:'Contatti',en:'Contact'},
+    'contatti.h2':{it:'Hai un processo da automatizzare o un\u2019applicazione da mettere alla prova?',en:'Got a process to automate or an application to put to the test?'},
+    'contatti.note':{it:'Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico onestamente se posso essere utile.',en:'Tell me about the problem in a couple of lines. The first conversation is no-obligation, and I\u2019ll tell you honestly whether I can help.'},
+    'contatti.cta1':{it:'Scrivimi una mail',en:'Send me an email'},
+    'contatti.cta2':{it:'WhatsApp',en:'WhatsApp'},
+    'contatti.tel':{it:'Telefono / WhatsApp',en:'Phone / WhatsApp'},
+    'contatti.piva':{it:'P.IVA',en:'VAT number'},
+    'contatti.base':{it:'Base',en:'Location'},
+    'contatti.baseval':{it:'Bergamo · Lombardia e remoto',en:'Bergamo · Lombardy and remote'},
+    'footer.line':{it:'Alessandro Benini · P.IVA 04780390169 · Bergamo, IT',en:'Alessandro Benini · VAT IT04780390169 · Bergamo, Italy'}
   };
 
   var currentLang = 'it';
@@ -800,25 +868,15 @@
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var key = el.getAttribute('data-i18n');
       var entry = translations[key];
-      if (entry && entry[lang] !== undefined && key !== 'theme.toDark' && key !== 'theme.toLight') {
-        el.textContent = entry[lang];
-      }
+      if (entry && entry[lang] !== undefined && key.indexOf('theme.') !== 0) el.textContent = entry[lang];
     });
-    langButtons.forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
-    });
+    langButtons.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     updateThemeLabel();
   }
+  langButtons.forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); }); });
+  try{ if ((navigator.language || '').toLowerCase().indexOf('it') !== 0) applyLang('en'); }catch(e){}
 
-  langButtons.forEach(function(b){
-    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
-  });
-
-  // ---------- theme ----------
-  function currentTheme(){
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-
+  function currentTheme(){ return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function updateThemeLabel(){
     var label = themeToggle.querySelector('[data-i18n]');
     var key = currentTheme() === 'dark' ? 'theme.toLight' : 'theme.toDark';
@@ -826,32 +884,368 @@
     label.textContent = translations[key][currentLang];
     themeToggle.setAttribute('aria-pressed', currentTheme() === 'dark' ? 'true' : 'false');
   }
-
   themeToggle.addEventListener('click', function(){
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.setAttribute('data-theme', currentTheme() === 'dark' ? 'light' : 'dark');
     updateThemeLabel();
+    window.dispatchEvent(new Event('themechange'));
   });
-
   updateThemeLabel();
 
-  // ---------- scroll reveal ----------
+  // ---------- comparsa allo scorrimento ----------
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealEls = document.querySelectorAll('.reveal');
-
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(function(el){ el.classList.add('in-view'); });
   } else {
     var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
     revealEls.forEach(function(el){ obs.observe(el); });
   }
+
+  // ---------- fronti: inclinazione 3D e modalità della scena ----------
+  window.sceneFront = -1;
+  function setFront(i){
+    window.sceneFront = i;
+    document.querySelectorAll('.fronts-mini button').forEach(function(b){ b.classList.toggle('on', +b.dataset.front === i); });
+    document.querySelectorAll('.front').forEach(function(f){ f.classList.toggle('on', +f.dataset.front === i); });
+  }
+  document.querySelectorAll('.fronts-mini button').forEach(function(b){
+    b.addEventListener('mouseenter', function(){ setFront(+b.dataset.front); });
+    b.addEventListener('focus', function(){ setFront(+b.dataset.front); });
+    b.addEventListener('mouseleave', function(){ setFront(-1); });
+    b.addEventListener('blur', function(){ setFront(-1); });
+    b.addEventListener('click', function(){ document.getElementById('servizi').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'}); });
+  });
+  document.querySelectorAll('.front').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (x*100)+'%'); card.style.setProperty('--my', (y*100)+'%');
+      if (!reduceMotion && e.pointerType === 'mouse') card.style.transform = 'rotateY('+((x-0.5)*8)+'deg) rotateX('+((0.5-y)*8)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('pointerenter', function(){ setFront(+card.dataset.front); });
+    card.addEventListener('pointerleave', function(){ card.style.transform = ''; setFront(-1); });
+  });
+
+  // ---------- pipeline di eventibergamo: un passo alla volta ----------
+  (function(){
+    document.querySelectorAll('.pipeline').forEach(function(pl, n){
+      var steps = pl.querySelectorAll('.step');
+      if (reduceMotion) { steps.forEach(function(s){ s.classList.add('lit'); }); return; }
+      var i = n * 2;
+      setInterval(function(){
+        steps.forEach(function(s, j){ s.classList.toggle('lit', j === i % steps.length); });
+        i++;
+      }, 1100);
+    });
+  })();
+
+  // ---------- voce di menu attiva ----------
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    var links = {};
+    document.querySelectorAll('nav.status-nav a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && links[e.target.id]){
+          Object.values(links).forEach(function(a){ a.classList.remove('active'); });
+          links[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin:'-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function(s){ so.observe(s); });
+  })();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+</script>
+<script type="module">
+  // Scena: una rete di nodi (il software), pacchetti che corrono sui collegamenti (le automazioni)
+  // e un anello di scansione che illumina in ambra i nodi che attraversa (la sicurezza).
+  import * as THREE from 'three';
+
+  const canvas = document.getElementById('scene');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+  } catch (e) { canvas.remove(); throw e; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 8.2);
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  // ---- nodi su una sfera di Fibonacci, più qualcuno all'interno ----
+  const N = innerWidth < 700 ? 110 : 170;
+  const R = 2.35;
+  const nodes = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2;
+    const r = Math.sqrt(1 - y * y);
+    const th = Math.PI * (3 - Math.sqrt(5)) * i;
+    const jitter = 1 + (Math.random() - 0.5) * 0.12;
+    nodes.push(new THREE.Vector3(Math.cos(th) * r * R * jitter, y * R * jitter, Math.sin(th) * r * R * jitter));
+  }
+
+  // ---- collegamenti: ogni nodo ai 3 più vicini ----
+  const edges = []; const seen = new Set(); const adj = nodes.map(() => []);
+  for (let i = 0; i < N; i++) {
+    const d = nodes.map((p, j) => [j, p.distanceToSquared(nodes[i])]).filter(x => x[0] !== i).sort((a, b) => a[1] - b[1]).slice(0, 3);
+    for (const [j] of d) {
+      const k = i < j ? i + ',' + j : j + ',' + i;
+      if (seen.has(k)) continue; seen.add(k);
+      edges.push([i, j]); adj[i].push(edges.length - 1); adj[j].push(edges.length - 1);
+    }
+  }
+
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let C = {};
+  function readColors() {
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    C = {
+      dark,
+      base: new THREE.Color(css('--muted')),
+      signal: new THREE.Color(css('--signal')),
+      amber: new THREE.Color(css('--amber')),
+      ink: new THREE.Color(css('--ink')),
+    };
+  }
+  readColors();
+
+  // punti
+  const pGeo = new THREE.BufferGeometry();
+  const pPos = new Float32Array(N * 3); const pCol = new Float32Array(N * 3); const pSize = new Float32Array(N);
+  nodes.forEach((p, i) => { pPos.set([p.x, p.y, p.z], i * 3); });
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+  pGeo.setAttribute('size', new THREE.BufferAttribute(pSize, 1));
+
+  const pointMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, vertexColors: true,
+    uniforms: { uPx: { value: renderer.getPixelRatio() } },
+    vertexShader: `
+      attribute float size; varying vec3 vC; varying float vF;
+      uniform float uPx;
+      void main(){
+        vC = color;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vF = smoothstep(-11.0, -5.5, mv.z);
+        gl_PointSize = size * uPx * (8.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      varying vec3 vC; varying float vF;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.0, d);
+        float core = smoothstep(0.18, 0.0, d);
+        gl_FragColor = vec4(vC + core * 0.35, (a * 0.55 + core * 0.6) * (0.35 + 0.65 * vF));
+      }`,
+  });
+  const points = new THREE.Points(pGeo, pointMat);
+  root.add(points);
+
+  // linee
+  const lGeo = new THREE.BufferGeometry();
+  const lPos = new Float32Array(edges.length * 6); const lCol = new Float32Array(edges.length * 6);
+  edges.forEach(([a, b], e) => { lPos.set([nodes[a].x, nodes[a].y, nodes[a].z, nodes[b].x, nodes[b].y, nodes[b].z], e * 6); });
+  lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3));
+  lGeo.setAttribute('color', new THREE.BufferAttribute(lCol, 3));
+  const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.5, depthWrite: false });
+  const lines = new THREE.LineSegments(lGeo, lineMat);
+  root.add(lines);
+
+  // nucleo: icosaedro in fil di ferro
+  const core = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.95, 1)),
+    new THREE.LineBasicMaterial({ transparent: true, opacity: 0.5, depthWrite: false })
+  );
+  root.add(core);
+  const core2 = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.5, 0)),
+    new THREE.LineBasicMaterial({ transparent: true, opacity: 0.6, depthWrite: false })
+  );
+  root.add(core2);
+
+  // anello di scansione
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(R * 1.02, 0.008, 6, 160),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.8, depthWrite: false })
+  );
+  ring.rotation.x = Math.PI / 2;
+  root.add(ring);
+  const disc = new THREE.Mesh(
+    new THREE.RingGeometry(0.0, R * 1.02, 96),
+    new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false })
+  );
+  disc.rotation.x = Math.PI / 2;
+  root.add(disc);
+
+  // pacchetti che viaggiano sulla rete
+  const P = innerWidth < 700 ? 26 : 44;
+  const packets = [];
+  const kGeo = new THREE.BufferGeometry();
+  const kPos = new Float32Array(P * 3); const kCol = new Float32Array(P * 3); const kSize = new Float32Array(P);
+  kGeo.setAttribute('position', new THREE.BufferAttribute(kPos, 3));
+  kGeo.setAttribute('color', new THREE.BufferAttribute(kCol, 3));
+  kGeo.setAttribute('size', new THREE.BufferAttribute(kSize, 1));
+  const kPts = new THREE.Points(kGeo, pointMat);
+  root.add(kPts);
+  for (let i = 0; i < P; i++) {
+    const e = Math.floor(Math.random() * edges.length);
+    packets.push({ e, from: edges[e][0], t: Math.random(), v: 0.4 + Math.random() * 0.6 });
+  }
+
+  function applyBlending() {
+    const b = C.dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+    pointMat.blending = b; lineMat.blending = b; core.material.blending = b; core2.material.blending = b;
+    ring.material.blending = b; disc.material.blending = b;
+    [pointMat, lineMat, core.material, core2.material, ring.material, disc.material].forEach(m => m.needsUpdate = true);
+  }
+  applyBlending();
+  addEventListener('themechange', () => { readColors(); applyBlending(); });
+
+  // ---- dimensioni e posizione: a destra su schermi larghi, dietro al testo sui telefoni ----
+  let wide = true;
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    wide = w > 960;
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---- input ----
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  let scrollP = 0;
+  const onScroll = () => { scrollP = scrollY / Math.max(1, innerHeight); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // modalità: 0 automazioni, 1 software, 2 sicurezza. Senza scelta ruotano da sole.
+  const w = [0.6, 0.6, 0.6];
+  const tmp = new THREE.Color();
+  const heat = new Float32Array(N);
+  let last = performance.now(), time = 0, running = true;
+
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
+
+  function frame(dt) {
+    time += dt;
+    mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+    // peso di ogni fronte
+    let target = window.sceneFront;
+    const auto = target < 0;
+    if (auto) target = Math.floor(time / 4.5) % 3;
+    for (let i = 0; i < 3; i++) {
+      const goal = i === target ? 1 : (auto ? 0.35 : 0.15);
+      w[i] += (goal - w[i]) * Math.min(1, dt * 2.5);
+    }
+
+    // posa della scena: dopo l'hero si sposta e si attenua
+    const s = Math.min(scrollP, 1.6);
+    const vw = innerWidth;
+    const heroX = vw > 1100 ? 2.5 : (vw > 700 ? 2.1 : 0);
+    const heroY = vw > 700 ? 0 : 0.9;
+    root.position.x = heroX + (wide ? 0.9 : 0) * s;
+    root.position.y = heroY - s * 0.4;
+    const scl = (vw > 1100 ? 1 : (vw > 700 ? 0.85 : 0.8)) * (1 - s * 0.12);
+    root.scale.setScalar(scl);
+    root.rotation.y = time * 0.07 + scrollP * 0.9 + mouse.x * 0.5;
+    root.rotation.x = 0.22 + mouse.y * 0.35;
+    const fade = Math.max(wide ? 0.32 : 0.18, (vw > 1100 ? 1 : (vw > 700 ? 0.7 : 0.45)) - s * 0.7);
+    canvas.style.opacity = canvas.classList.contains('ready') ? fade.toFixed(3) : '';
+
+    // scansione
+    const sy = Math.sin(time * 0.6) * R * 0.95;
+    ring.position.y = sy; disc.position.y = sy;
+    const rr = Math.sqrt(Math.max(0.05, R * R - sy * sy)) * 1.03;
+    ring.scale.setScalar(rr / (R * 1.02)); disc.scale.setScalar(rr / (R * 1.02));
+    ring.material.color.copy(C.amber); disc.material.color.copy(C.amber);
+    ring.material.opacity = 0.15 + 0.75 * w[2];
+    disc.material.opacity = (C.dark ? 0.06 : 0.05) * w[2];
+
+    // nucleo
+    core.rotation.x += dt * (0.15 + 0.5 * w[1]); core.rotation.y -= dt * (0.2 + 0.6 * w[1]);
+    core2.rotation.x -= dt * 0.4; core2.rotation.z += dt * 0.3;
+    const cs = 0.75 + 0.45 * w[1] + Math.sin(time * 2) * 0.02 * w[1];
+    core.scale.setScalar(cs); core2.scale.setScalar(cs * 0.9);
+    core.material.color.copy(C.signal); core2.material.color.copy(C.ink);
+    core.material.opacity = 0.15 + 0.6 * w[1]; core2.material.opacity = 0.1 + 0.5 * w[1];
+
+    // colori dei nodi
+    for (let i = 0; i < N; i++) {
+      const dy = Math.abs(nodes[i].y - sy);
+      const h = Math.max(0, 1 - dy / 0.45) * w[2];
+      heat[i] = h;
+      tmp.copy(C.base).lerp(C.signal, 0.35 + 0.4 * w[0]).lerp(C.amber, h);
+      pCol.set([tmp.r, tmp.g, tmp.b], i * 3);
+      pSize[i] = 2.2 + 3.2 * h + 0.8 * w[1];
+    }
+    pGeo.attributes.color.needsUpdate = true; pGeo.attributes.size.needsUpdate = true;
+
+    // colori delle linee
+    for (let e = 0; e < edges.length; e++) {
+      const [a, b] = edges[e];
+      for (let k = 0; k < 2; k++) {
+        const n = k ? b : a;
+        tmp.copy(C.base).lerp(C.signal, 0.15 + 0.3 * w[1]).lerp(C.amber, heat[n] * 0.9);
+        const dim = C.dark ? 0.55 : 0.8;
+        lCol.set([tmp.r * dim, tmp.g * dim, tmp.b * dim], e * 6 + k * 3);
+      }
+    }
+    lGeo.attributes.color.needsUpdate = true;
+    lineMat.opacity = 0.32 + 0.3 * w[1];
+
+    // pacchetti
+    const speed = 0.5 + 1.8 * w[0];
+    for (let i = 0; i < P; i++) {
+      const p = packets[i];
+      p.t += dt * p.v * speed;
+      if (p.t >= 1) {
+        const [a, b] = edges[p.e];
+        const at = p.from === a ? b : a;
+        const options = adj[at].filter(x => x !== p.e);
+        p.e = options.length ? options[Math.floor(Math.random() * options.length)] : p.e;
+        p.from = at; p.t = 0;
+      }
+      const [a, b] = edges[p.e];
+      const A = nodes[p.from], B = nodes[p.from === a ? b : a];
+      kPos.set([A.x + (B.x - A.x) * p.t, A.y + (B.y - A.y) * p.t, A.z + (B.z - A.z) * p.t], i * 3);
+      const near = Math.abs(kPos[i * 3 + 1] - sy) < 0.3 ? w[2] : 0;
+      tmp.copy(C.signal).lerp(C.ink, C.dark ? 0.35 : 0.0).lerp(C.amber, near);
+      kCol.set([tmp.r, tmp.g, tmp.b], i * 3);
+      kSize[i] = 2.4 + 3.6 * w[0];
+    }
+    kGeo.attributes.position.needsUpdate = true; kGeo.attributes.color.needsUpdate = true; kGeo.attributes.size.needsUpdate = true;
+    kPts.visible = w[0] > 0.08;
+
+    renderer.render(scene, camera);
+  }
+
+  function loop(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    frame(dt);
+    if (!reduceMotion) requestAnimationFrame(loop);
+  }
+
+  if (reduceMotion) {
+    time = 3; frame(0.016);
+    addEventListener('scroll', () => frame(0), { passive: true });
+    addEventListener('themechange', () => frame(0));
+    window.addEventListener('pointerover', () => frame(0.016), { passive: true });
+  } else {
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(() => canvas.classList.add('ready'));
 </script>
 
 </body>

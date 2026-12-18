@@ -1,58 +1,76 @@
 # Alessandro Benini
 
-> Sviluppatore full-stack Laravel + Vue con sede a Bergamo (Italia). Lavoro come
-> partner tecnico di agenzie, studi e altri sviluppatori: prendo in carico moduli
-> specifici o interi progetti, dal database all'interfaccia, in piena autonomia.
+> Sviluppatore indipendente con sede a Bergamo (Italia). Lavoro su tre fronti:
+> automazioni e AI applicata, software su misura in Laravel + Vue, sicurezza
+> delle applicazioni web. Costruisco sistemi che lavorano da soli e li verifico
+> come li attaccherebbe qualcuno.
 
 Sito: https://alessandrobenini.dev/ (singola pagina, contenuti in italiano e inglese)
 Email: beninialessandro8@gmail.com
 Telefono / WhatsApp: +39 366 198 0902
 P.IVA: 04780390169
 Base: Bergamo — disponibile in Lombardia e da remoto
-Stato: disponibile per collaborazioni
 
 ## Servizi
 
-- **Sviluppo full-stack**: applicazioni web complete in Laravel + Vue — backend,
-  frontend, database e deploy, dal primo commit alla produzione.
-- **Gestionali su misura**: software di gestione aziendale (contabilità lavori,
-  scadenze, premi, statistiche) costruiti sul processo reale del cliente.
-- **Integrazione AI**: modelli locali (Ollama) o via API per automatizzare
-  categorizzazione, estrazione dati e generazione di contenuti.
-- **Capacità extra per team**: inserimento in team già avviati, con gli stessi
-  standard e strumenti già in uso.
+- **Automazioni e AI applicata**: processi manuali trasformati in pipeline che
+  lavorano da sole. Raccolta dati da siti, API, PDF e social; lettura di
+  documenti e immagini con modelli AI; pubblicazione su sito e social; agenti AI
+  con approvazioni umane. L'AI entra
+  dove le regole fisse non bastano, sempre dietro controlli in codice.
+- **Software su misura**: gestionali e applicazioni web in Laravel + Vue, dal
+  database al deploy, integrazioni con API di terzi, server Linux, manutenzione.
+- **Sicurezza delle applicazioni web**: vulnerability assessment di siti e web
+  app, ricognizione OSINT dell'esposizione esterna, verifica di portali di login,
+  report con priorità e correzioni, retest. Sempre con autorizzazione scritta e
+  perimetro concordato. Formazione TCM Security completata, esame PNPT in
+  preparazione.
+
+## Per chi
+
+- **Agenzie e software house**: lavoro da esterno, dietro le quinte, su
+  automazioni, integrazioni AI e verifiche di sicurezza. Il cliente finale resta
+  loro.
+- **Aziende**: processi che consumano ore di lavoro manuale, o la necessità di
+  dimostrare ai clienti che i sistemi sono sicuri (anche nella filiera NIS2).
 
 ## Progetti
 
+- **eventibergamo.it** (in produzione, progetto personale): una redazione
+  automatica. Ogni giorno raccoglie gli eventi della provincia di Bergamo da
+  portali, siti dei Comuni e profili Instagram, unisce i doppioni, fa leggere le
+  locandine a un modello AI, scarta con validatori in codice ciò che non torna,
+  genera il sito e pubblica su Instagram. Python, agenti AI, Playwright,
+  Instagram Graph API, sito statico, Cloudflare Workers.
+- **Fra — un manager di agenti AI** (in uso ogni giorno, progetto personale):
+  coordina agenti autonomi, ognuno con il suo campo (due pagine Instagram con i
+  loro siti, ricerche, archivi e scadenze). Assegna gli incarichi, li segue,
+  lancia le azioni ricorrenti, chiede conferma prima delle azioni delicate e
+  avvisa con chiamata o messaggio su un'app Android. Si usa anche a voce.
 - **Gestionale multi-filiale per una rete in franchising** (2025 — oggi):
-  costruito da zero per il gestore di 5 centri in franchising. Contabilità dei
-  lavori, attese di pagamento, calendario scadenze, premi per dipendente e
-  globali, statistiche economiche e commerciali. Laravel, Vue, MySQL.
-- **opversus.gg — scoreboard tornei League of Legends** (2024 — 2025): sistema di
-  scoreboard competitivo integrato via API Riot dentro una piattaforma esports
-  esistente; picco di 250 giocatori in competizione contemporanea. Laravel, Vue.
-- **Aggregatore eventi con AI** (in corso, progetto personale): piattaforma in
-  Laravel Zero che raccoglie e categorizza eventi con Ollama e API AI, poi genera
-  in autonomia i contenuti multimediali da pubblicare.
-- **Siti WordPress** (vari): sviluppo e personalizzazione per clienti diversi,
-  da esigenze semplici a integrazioni su misura.
+  costruito da zero per il gestore di 5 centri. Contabilità dei lavori, attese di
+  pagamento, scadenze, premi, statistiche. Laravel, Vue, MySQL.
+- **opversus.gg — scoreboard tornei League of Legends** (2024 — 2025):
+  integrato via API Riot in una piattaforma esports esistente; picco di 250
+  giocatori in gara contemporaneamente. Laravel, Vue.
+- **Laboratorio di sicurezza offensiva** (2026 — in corso): percorso TCM
+  Security (Practical Ethical Hacking, Windows e Linux Privilege Escalation,
+  OSINT Fundamentals, External Pentest Playbook).
 
 ## Stack
 
-- Backend: PHP, Laravel, MySQL
-- Frontend: Vue.js, JavaScript, SCSS, HTML5 / CSS3
-- AI e automazione: Ollama, API AI, Python
-- Infrastruttura: Git, DigitalOcean, Ubuntu Linux
-- Esplorati in progetti personali: Java, C#, Go, Bash
+- AI e automazione: Python, API di modelli AI, agenti AI, Ollama, Playwright, scraping
+- Backend: PHP, Laravel, MySQL, SQLite, REST API
+- Frontend: Vue.js, JavaScript, HTML / CSS, WordPress
+- Sicurezza: Nmap, Burp Suite, Metasploit, sqlmap, ffuf, Hydra, OSINT
+- Infrastruttura: Linux, Git, DigitalOcean, Cloudflare, Bash
 
 ## Chi sono
 
 26 anni, di Bergamo. Programmo dagli 11 anni. Liceo scientifico a indirizzo
-scienze applicate, poi laurea in International Politics, Law and Economics —
-utile per leggere un problema prima di scrivere codice, soprattutto quando il
-progetto è un gestionale e non un semplice sito. Partita IVA da quasi due anni,
-collaborazione stabile con un duo di sviluppatori già avviato oltre a progetti
-in autonomia. Linux ogni giorno, anche come desktop.
+informatico, poi laurea in International Politics, Law and Economics
+all'Università Statale di Milano. Partita IVA dal 2024. Italiano madrelingua,
+inglese C1.
 
 ## Contatti
 
