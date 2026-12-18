@@ -216,7 +216,8 @@
   .scroll-hint::after{ content:''; width:1px; height:34px; background:linear-gradient(var(--muted), transparent); animation:drop 1.8s ease-in-out infinite; }
   @keyframes drop{ 0%{ transform:scaleY(0); transform-origin:top; } 50%{ transform:scaleY(1); transform-origin:top; } 51%{ transform-origin:bottom; } 100%{ transform:scaleY(0); transform-origin:bottom; } }
   .hero{ position:relative; }
-  @media (max-height:640px){ .scroll-hint{ display:none; } }
+  @media (max-height:640px), (max-width:760px){ .scroll-hint{ display:none; } }
+  @media (max-width:760px){ #scene{ display:none; } .hero{ min-height:auto; } }
 
   /* ---------- sezioni ---------- */
   section{ padding:clamp(4rem, 9vw, 7rem) 0; position:relative; }
@@ -569,7 +570,7 @@
           <h3 data-i18n="who2.h">Meno ore perse, più garanzie da dare.</h3>
           <p data-i18n="who2.p1">C'è un processo che ogni settimana si mangia ore di lavoro manuale? Oppure i vostri clienti vi chiedono di dimostrare che i sistemi sono sicuri, magari perché sono nella filiera di aziende soggette alla NIS2?</p>
           <p data-i18n="who2.p2">Si parte da un problema, un perimetro e un risultato verificabile. Niente progetti infiniti.</p>
-          <div class="offer"><b data-i18n="who2.offerk">Primo passo</b><span data-i18n="who2.offer">Una chiacchierata di mezz'ora sul processo o sull'applicazione: vi dico onestamente se e come posso essere utile.</span></div>
+          <div class="offer"><b data-i18n="who2.offerk">Primo passo</b><span data-i18n="who2.offer">Una chiacchierata di mezz'ora sul processo o sull'applicazione: vi dico se e come posso essere utile.</span></div>
         </div>
       </div>
     </div>
@@ -695,7 +696,7 @@
       <div class="contact panel reveal">
         <span class="eyebrow" data-i18n="contatti.eyebrow">Contatti</span>
         <h2 data-i18n="contatti.h2">Hai un processo da automatizzare o un'applicazione da mettere alla prova?</h2>
-        <p data-i18n="contatti.note">Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico onestamente se posso essere utile.</p>
+        <p data-i18n="contatti.note">Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico se posso essere utile.</p>
         <div class="hero-cta" style="margin-bottom:2rem">
           <a class="btn btn-primary" href="mailto:beninialessandro8@gmail.com" data-i18n="contatti.cta1">Scrivimi una mail</a>
           <a class="btn btn-ghost" href="https://wa.me/393661980902" data-i18n="contatti.cta2">WhatsApp</a>
@@ -785,7 +786,7 @@
     'who2.p1':{it:'C\u2019è un processo che ogni settimana si mangia ore di lavoro manuale? Oppure i vostri clienti vi chiedono di dimostrare che i sistemi sono sicuri, magari perché sono nella filiera di aziende soggette alla NIS2?',en:'Is there a process eating hours of manual work every week? Or are your clients asking you to prove your systems are secure, perhaps because you are in the supply chain of companies subject to NIS2?'},
     'who2.p2':{it:'Si parte da un problema, un perimetro e un risultato verificabile. Niente progetti infiniti.',en:'We start from one problem, one scope and a verifiable result. No endless projects.'},
     'who2.offerk':{it:'Primo passo',en:'First step'},
-    'who2.offer':{it:'Una chiacchierata di mezz\u2019ora sul processo o sull\u2019applicazione: vi dico onestamente se e come posso essere utile.',en:'A half-hour call about the process or the application: I\u2019ll tell you honestly whether and how I can help.'},
+    'who2.offer':{it:'Una chiacchierata di mezz\u2019ora sul processo o sull\u2019applicazione: vi dico se e come posso essere utile.',en:'A half-hour call about the process or the application: I\u2019ll tell you whether and how I can help.'},
     'progetti.eyebrow':{it:'Progetti',en:'Projects'},
     'progetti.h2':{it:'Lavori, non promesse.',en:'Work, not promises.'},
     'ev.meta':{it:'In produzione · progetto mio · aggiornato ogni giorno',en:'In production · my own project · updated daily'},
@@ -848,7 +849,7 @@
     'about.p3':{it:'Uso Linux ogni giorno, anche come desktop, e continuo a costruire progetti miei: è lì che imparo le cose che poi porto nei lavori dei clienti.',en:'I use Linux every day, desktop included, and keep building my own projects: that\u2019s where I learn what I later bring to client work.'},
     'contatti.eyebrow':{it:'Contatti',en:'Contact'},
     'contatti.h2':{it:'Hai un processo da automatizzare o un\u2019applicazione da mettere alla prova?',en:'Got a process to automate or an application to put to the test?'},
-    'contatti.note':{it:'Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico onestamente se posso essere utile.',en:'Tell me about the problem in a couple of lines. The first conversation is no-obligation, and I\u2019ll tell you honestly whether I can help.'},
+    'contatti.note':{it:'Raccontami il problema in due righe. Il primo confronto è senza impegno, e ti dico se posso essere utile.',en:'Tell me about the problem in a couple of lines. The first conversation is no-obligation, and I\u2019ll tell you whether I can help.'},
     'contatti.cta1':{it:'Scrivimi una mail',en:'Send me an email'},
     'contatti.cta2':{it:'WhatsApp',en:'WhatsApp'},
     'contatti.tel':{it:'Telefono / WhatsApp',en:'Phone / WhatsApp'},
@@ -964,14 +965,20 @@
 <script type="module">
   // Scena: una rete di nodi (il software), pacchetti che corrono sui collegamenti (le automazioni)
   // e un anello di scansione che illumina in ambra i nodi che attraversa (la sicurezza).
-  import * as THREE from 'three';
+  // Sul telefono la scena non c'è: three.js non viene nemmeno scaricato.
+  if (matchMedia('(max-width: 760px)').matches) {
+    document.getElementById('scene').remove();
+  } else {
+    avvia(await import('three'));
+  }
 
+  function avvia(THREE) {
   const canvas = document.getElementById('scene');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  } catch (e) { canvas.remove(); throw e; }
+  } catch (e) { canvas.remove(); return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 
   const scene = new THREE.Scene();
@@ -1246,6 +1253,7 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(() => canvas.classList.add('ready'));
+  }
 </script>
 
 </body>
