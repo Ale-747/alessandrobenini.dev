@@ -1,9 +1,9 @@
 # Alessandro Benini
 
-> Sviluppatore indipendente con sede a Bergamo (Italia). Lavoro su tre fronti:
-> automazioni e AI applicata, software su misura in Laravel + Vue, sicurezza
-> delle applicazioni web. Costruisco sistemi che lavorano da soli e li verifico
-> come li attaccherebbe qualcuno.
+> Sviluppatore indipendente con sede a Bergamo (Italia). Software e automazioni
+> AI su misura, testati sul piano della sicurezza prima di andare in produzione.
+> Tre fronti: automazioni e AI applicata, software su misura in Laravel + Vue,
+> sicurezza delle applicazioni web.
 
 Sito: https://alessandrobenini.dev/ (singola pagina, contenuti in italiano e inglese)
 Email: beninialessandro8@gmail.com
@@ -13,8 +13,8 @@ Base: Bergamo — disponibile in Lombardia e da remoto
 
 ## Servizi
 
-- **Automazioni e AI applicata**: processi manuali trasformati in pipeline che
-  lavorano da sole. Raccolta dati da siti, API, PDF e social; lettura di
+- **Automazioni e AI applicata**: processi manuali trasformati in automazioni
+  su misura. Raccolta dati da siti, API, PDF e social; lettura di
   documenti e immagini con modelli AI; pubblicazione su sito e social; agenti AI
   con approvazioni umane. L'AI entra
   dove le regole fisse non bastano, sempre dietro controlli in codice.
@@ -67,8 +67,8 @@ Base: Bergamo — disponibile in Lombardia e da remoto
 
 ## Chi sono
 
-26 anni, di Bergamo. Programmo dagli 11 anni. Liceo scientifico a indirizzo
-informatico, poi laurea in International Politics, Law and Economics
+26 anni, di Bergamo. Programmo dagli 11 anni. Liceo scientifico delle scienze
+applicate (opzione informatica), poi laurea in International Politics, Law and Economics
 all'Università Statale di Milano. Partita IVA dal 2024. Italiano madrelingua,
 inglese C1.
 
